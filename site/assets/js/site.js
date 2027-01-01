@@ -60,7 +60,7 @@
     var nav = document.getElementById('nav');
     if (nav) {
       var updateNav = function () {
-        if (window.scrollY > 80) nav.classList.add('scrolled');
+        if (window.scrollY > 10) nav.classList.add('scrolled');
         else nav.classList.remove('scrolled');
       };
       updateNav();
