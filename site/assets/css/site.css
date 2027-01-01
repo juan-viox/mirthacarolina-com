@@ -442,6 +442,19 @@ h1, h2, h3, h4, h5, .display, .numeral {
   font-variation-settings: "opsz" 96;
 }
 .nav-overlay a em { color: var(--champagne); font-style: italic; }
+/* Short screens: keep the links clear of the EN/ES and close buttons. */
+@media (max-height: 760px) {
+  .nav-overlay ul { gap: 18px; }
+  .nav-overlay a { font-size: 30px; }
+}
+@media (max-height: 600px) {
+  .nav-overlay ul { gap: 10px; }
+  .nav-overlay a { font-size: 26px; }
+}
+@media (max-height: 480px) {
+  .nav-overlay ul { gap: 4px; }
+  .nav-overlay a { font-size: 22px; }
+}
 
 /* Full menu row. Tightened so the longer Spanish labels still fit at 1280. */
 @media (min-width: 1280px) {
