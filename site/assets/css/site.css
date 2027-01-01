@@ -688,7 +688,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 .trust-logo.tcm img {
   filter: invert(1);
   opacity: 0.92;
-  height: 18px;            /* name lettering reads at about 10px, on request */
+  height: 55%;             /* half the width of the Christie's logo beside it, on request */
 }
 /* Subtle gold rule between the two marks */
 .trust-divider {
@@ -1758,7 +1758,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 .tcm-logo-img {
   display: block;
-  width: 80px;             /* name lettering reads at about 10px, on request */
+  width: 126px;            /* half the Christie's logo's 252px, on request */
   max-width: 100%;
   height: auto;
   /* Official PNG is white-on-transparent. Invert to render dark on the ivory footer
