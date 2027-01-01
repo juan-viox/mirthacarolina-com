@@ -652,7 +652,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
    ========================================================================== */
 .trust-bar {
   background: var(--ivory-cream);
-  padding: 10px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
@@ -686,8 +686,8 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 /* New Jersey lockup: taller than the old mark, so size it by width to keep the lettering the same size */
 .trust-logo.christies { height: auto; }
-.trust-logo.christies img { width: clamp(228px, 29.6vw, 376px); height: auto; }
-@media (max-width: 720px) { .trust-logo.christies img { width: 208px; } }
+.trust-logo.christies img { width: clamp(184px, 23vw, 300px); height: auto; }
+@media (max-width: 720px) { .trust-logo.christies img { width: 168px; } }
 /* TCM PNG is white-on-transparent — invert so it renders dark on ivory */
 .trust-logo.tcm img {
   filter: invert(1);
@@ -707,7 +707,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   flex-shrink: 0;
 }
 @media (max-width: 720px) {
-  .trust-bar { padding: 8px 0; }
+  .trust-bar { padding: 13px 0; }
   .trust-logos { gap: 24px; }
   .trust-divider {
     width: 56px;
