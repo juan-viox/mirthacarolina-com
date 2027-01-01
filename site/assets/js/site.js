@@ -518,6 +518,69 @@
     });
   }
 
+  /* Short form above every home list: name, email, phone and the home they like */
+  function renderLeadBoxes() {
+    document.querySelectorAll('[data-lead-box]:empty').forEach(function (box) {
+      function field(id, type, en, es, attrs) {
+        return '<div class="field"><label for="ql-' + id + '" data-en="' + en + '" data-es="' + es + '">' + en + '</label>' +
+          '<input type="' + type + '" id="ql-' + id + '" name="' + id + '" ' + attrs + ' /></div>';
+      }
+      box.innerHTML =
+        '<p class="ask-lead" data-en="Like one of these homes, or want new ones sent to you? Mirtha Carolina can help with any home here, no matter who lists it." data-es="¿Te gusta una de estas casas o quieres recibir casas nuevas? Mirtha Carolina puede ayudarte con cualquiera de ellas, sin importar quién la tenga listada."></p>' +
+        '<form class="quick-lead" data-quick-lead="' + box.getAttribute('data-lead-box') + '">' +
+        field('name', 'text', 'NAME', 'NOMBRE', 'required maxlength="120" autocomplete="name"') +
+        field('email', 'email', 'EMAIL', 'CORREO', 'required maxlength="200" autocomplete="email"') +
+        field('phone', 'tel', 'PHONE (OPTIONAL)', 'TELÉFONO (OPCIONAL)', 'maxlength="40" autocomplete="tel"') +
+        field('listing', 'text', 'HOME OR TOWN (OPTIONAL)', 'CASA O CIUDAD (OPCIONAL)', 'maxlength="200"') +
+        '<div class="ask-actions"><button type="submit" class="cta dark"><span data-en="SEND ME HOMES" data-es="ENVÍENME CASAS">SEND ME HOMES</span></button>' +
+        '<a href="tel:+12015547166" class="cta dark"><span data-en="CALL (201) 554-7166" data-es="LLAMAR (201) 554-7166">CALL (201) 554-7166</span></a></div>' +
+        '<p class="fine" data-en="By sending this, you agree that Mirtha Carolina may contact you by email or phone." data-es="Al enviar, aceptas que Mirtha Carolina te contacte por correo o teléfono."></p></form>';
+      // Phones: start with the two buttons so the homes stay near the top; one tap opens the form
+      var form = box.querySelector('form');
+      if (window.matchMedia('(max-width: 720px)').matches) form.classList.add('is-closed');
+      form.querySelector('button').addEventListener('click', function (e) {
+        if (!form.classList.contains('is-closed')) return;
+        e.preventDefault();
+        form.classList.remove('is-closed');
+        form.querySelector('input').focus();
+      });
+    });
+  }
+
+  function initQuickLeads() {
+    document.querySelectorAll('form[data-quick-lead]').forEach(function (form) {
+      if (form.dataset.mcBound) return;
+      form.dataset.mcBound = '1';
+      var status = document.createElement('p');
+      status.className = 'quick-status';
+      status.setAttribute('role', 'status');
+      form.appendChild(status);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var es = typeof window.MC_getLocale === 'function' && window.MC_getLocale() === 'es';
+        var btn = form.querySelector('button[type="submit"]'), fd = new FormData(form);
+        function val(k) { return (fd.get(k) || '').toString().trim(); }
+        function fail() {
+          status.textContent = es ? 'No se pudo enviar. Llama al 201-554-7166.' : 'Could not send. Please call 201-554-7166.';
+        }
+        // Tell Mirtha Carolina where it came from, and the search they had open
+        var note = 'From: ' + form.getAttribute('data-quick-lead');
+        if (location.search && document.getElementById('mcHomeSearch')) note += '\nTheir search: ' + location.href;
+        btn.disabled = true;
+        status.textContent = es ? 'Enviando…' : 'Sending…';
+        fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: val('name'), email: val('email'), phone: val('phone'), listing: val('listing'), message: note, locale: es ? 'es' : 'en' }),
+        }).then(function (r) {
+          if (!r.ok) return fail();
+          form.reset();
+          status.textContent = es ? 'Gracias. Mirtha Carolina se pondrá en contacto contigo.' : 'Thank you. Mirtha Carolina will be in touch.';
+        }).catch(fail).finally(function () { btn.disabled = false; });
+      });
+    });
+  }
+
   /* Home search: builds a filtered link to Mirtha's own FlexMLS search page. */
   function initHomeSearch() {
     function es() { return typeof window.MC_getLocale === 'function' && window.MC_getLocale() === 'es'; }
@@ -548,7 +611,6 @@
     var FIELDS = ['where', 'type', 'min', 'max', 'beds', 'baths', 'kind'];
     var el = form.elements;
     var frame = document.getElementById('hsFrame');
-    var open = document.getElementById('hsOpen');
     var status = form.querySelector('.hs-status');
     var toggle = form.querySelector('.hs-toggle');
     var towns = document.querySelectorAll('.hs-town');
@@ -625,7 +687,6 @@
       // replace() keeps the Back button on this site, not inside the results box
       frame.removeAttribute('loading');
       try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; }
-      open.href = url;
       var all = document.getElementById('hsAll');
       if (all) all.href = url;
       // One address or MLS number brings up a home or two, so the list stays short
@@ -664,6 +725,7 @@
   }
 
   function boot() {
+    renderLeadBoxes();
     initLocale();
     initNav();
     initHero();
@@ -677,6 +739,7 @@
     initListingParam();
     initEditorialParallax();
     initInquireForm();
+    initQuickLeads();
     initHomeSearch();
   }
 

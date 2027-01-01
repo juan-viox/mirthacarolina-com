@@ -84,14 +84,14 @@ window.MC_FOOTER = `
         <p class="tag-line" data-en="Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline." data-es="Concierge de lujo bilingüe para el Navesink, Rumson, Holmdel y el litoral Atlántico.">
           Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline.
         </p>
-        <a class="christies-lockup" href="https://www.christiesrealestate.com/" target="_blank" rel="noopener" aria-label="Christie's International Real Estate Group">
+        <a class="christies-lockup" href="https://www.christiesrealestate.com/real-estate-agents/mirtha-solorzano/39992/" target="_blank" rel="noopener" aria-label="Mirtha Carolina at Christie's International Real Estate">
           <img class="christies-logo-img" src="/assets/images/christies-nj-logo.png" alt="Christie's International Real Estate New Jersey" width="1200" height="377" loading="lazy" decoding="async" />
           <span class="christies-caption" data-en="Independently Owned and Operated" data-es="Operada de Forma Independiente">Independently Owned and Operated</span>
         </a>
-        <a class="tcm-lockup" href="https://www.tcmrealtygroup.com/" target="_blank" rel="noopener" aria-label="Teresa Minnick Group · TCM Realty Group">
+        <div class="tcm-lockup">
           <img class="tcm-logo-img" src="/assets/images/tcm-logo-white.png" alt="Teresa Minnick Group · TCM Realty Group" width="1441" height="321" loading="lazy" decoding="async" />
           <span class="tcm-caption" data-en="A Member of the Teresa Minnick Group" data-es="Miembro del Teresa Minnick Group">A Member of the Teresa Minnick Group</span>
-        </a>
+        </div>
         <div class="footer-compliance" aria-label="Fair housing and REALTOR® compliance">
           <span class="compliance-chip"><img class="compliance-badge compliance-eho" src="/assets/images/equal-housing-white.png" alt="Equal Housing Opportunity" width="585" height="600" loading="lazy" decoding="async" /></span>
           <span class="compliance-chip"><img class="compliance-badge compliance-realtor" src="/assets/images/realtor-white.png" alt="REALTOR®" width="235" height="274" loading="lazy" decoding="async" /></span>
