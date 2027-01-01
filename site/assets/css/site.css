@@ -533,26 +533,27 @@ h1, h2, h3, h4, h5, .display, .numeral {
 .hero-fallback {
   background-image: url('/assets/images/hero-waterfront.jpg'), linear-gradient(180deg, #0B1F3A 0%, #162B4A 55%, #30466E 100%);
   background-size: cover;
-  background-position: center;
+  background-position: left center;
   z-index: 0;
 }
+/* Shades the menu and the text side only, so the photo stays sunny */
 .hero-overlay {
+  --side: 0.5; --mid: 0.28; --far: 0;
   position: absolute; inset: 0;
-  background: linear-gradient(180deg,
-    rgba(11, 31, 58, 0.35) 0%,
-    rgba(11, 31, 58, 0.45) 40%,
-    rgba(11, 31, 58, 0.65) 85%,
-    rgba(11, 31, 58, 0.8) 100%
-  );
+  background:
+    linear-gradient(180deg, rgba(11, 31, 58, 0.5) 0%, rgba(11, 31, 58, 0.04) 22%, rgba(11, 31, 58, 0.04) 60%, rgba(11, 31, 58, 0.35) 100%),
+    radial-gradient(ellipse 48% 30% at 50% 53%, rgba(11, 31, 58, 0.5) 0%, rgba(11, 31, 58, 0.36) 55%, transparent 100%),
+    linear-gradient(90deg, rgba(11, 31, 58, var(--side)) 0%, rgba(11, 31, 58, var(--mid)) 45%, rgba(11, 31, 58, var(--far)) 78%);
   z-index: 2;
   pointer-events: none;
 }
-.hero-vignette {
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(11, 31, 58, 0.45) 100%);
-  z-index: 3;
-  pointer-events: none;
+.hero-credit {
+  position: absolute; left: var(--gutter); bottom: 14px;
+  z-index: 6;
+  font-family: var(--ff-body); font-size: 11px; line-height: 1.4;
+  color: rgba(245, 241, 232, 0.8);
 }
+.hero-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .hero-content {
   position: absolute;
   left: 0; right: 0; bottom: 0; top: 0;
@@ -597,6 +598,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   text-shadow: 0 2px 36px rgba(0, 0, 0, 0.45);
 }
 .hero-headline em {
+  text-shadow: 0 1px 3px rgba(11, 31, 58, 0.55), 0 0 26px rgba(11, 31, 58, 0.8);
   font-style: italic;
   font-weight: 300;
   color: var(--champagne);
@@ -714,6 +716,9 @@ h1, h2, h3, h4, h5, .display, .numeral {
 
 @media (max-width: 768px) {
   .hero { height: 100vh; }
+  .hero-overlay { --side: 0.36; --mid: 0.36; --far: 0.24; }
+  .hero-credit { max-width: calc(100% - 150px); font-size: 10px; } /* clear of the call button */
+  .hero-fallback { background-position: 30% center; }
   .hero-meta { display: none; }
   .hero-scroll-cue { right: 16px; }
   .hero-headline { font-size: clamp(40px, 10vw, 60px); }
