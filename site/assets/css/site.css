@@ -601,38 +601,6 @@ h1, h2, h3, h4, h5, .display, .numeral {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-/* NJ License lockup inside the hero — sits under the CTAs, subtle but visible */
-.hero-license {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 30px;
-  font-family: var(--ff-body);
-  color: var(--champagne);
-  white-space: nowrap;
-}
-.hero-license .divider {
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: var(--champagne);
-  opacity: 0.6;
-}
-.hero-license .label {
-  font-size: 10px;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--champagne);
-  opacity: 0.82;
-}
-.hero-license .num {
-  font-family: var(--ff-mono);
-  font-size: 13.5px;
-  letter-spacing: 0.08em;
-  color: var(--ivory-cream);
-  font-weight: 500;
-}
 /* Short laptop screens: shrink the home page headline so it stays below the menu */
 @media (min-width: 1000px) and (max-height: 940px) {
   .hero-headline { font-size: min(8.5vw, 11.4vh, 120px); margin-bottom: 24px; }
@@ -640,12 +608,6 @@ h1, h2, h3, h4, h5, .display, .numeral {
   .hero-subline { margin-bottom: 30px; }
 }
 @media (min-width: 1000px) and (max-height: 880px) { .hero .hero-meta { display: none; } }
-@media (max-width: 540px) {
-  .hero-license { margin-top: 22px; gap: 10px; }
-  .hero-license .divider { width: 18px; }
-  .hero-license .label { font-size: 9px; letter-spacing: 0.28em; }
-  .hero-license .num { font-size: 12px; }
-}
 .hero-meta {
   position: absolute;
   left: var(--gutter);
