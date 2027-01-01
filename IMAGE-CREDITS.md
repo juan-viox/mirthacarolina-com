@@ -2,7 +2,6 @@
 
 | Picture | Source | Permission |
 |---|---|---|
-| `hero-waterfront.jpg` (front page) | Sandy Hook, Monmouth County, by Szeremeta, 2 Nov 2025, Wikimedia Commons `Sandy Hook Aerial 1 (11022025).jpg`; cropped and brightened | CC BY 4.0: commercial use allowed. **The credit line on the front page is required; do not remove it while this photo is used** |
 | `mirtha-portrait.jpg`, `mirtha-real.jpg` | Carolina's own portrait | To confirm with Carolina: photographer allows web use |
 | `atlantic-club-*`, `ac-tcm-*` | tcmrealtygroup.com listing pages | **To confirm** in writing with the office or the building's marketing team |
 | `neighborhood-*`, `portfolio-*`, `property-*`, `og-cover`, `hero-fallback`, `frames/` | AI-generated | No photographer; they do not show real places |
