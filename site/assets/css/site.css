@@ -3800,3 +3800,23 @@ svg.arrow { display: block; flex-shrink: 0; }
   .trust-bar { padding: 12px 0; }
   .trust-bar .trust-logo.tcm img { height: 19px; }
 }
+
+/* Brokerage name right under Mirtha's name in the header */
+.nav-mark-text { gap: 7px; }
+.nav-mark .wm { white-space: nowrap; }
+.nav-mark .aff { font-size: 10.5px; letter-spacing: 0.08em; white-space: nowrap; opacity: 1; }
+@media (max-width: 600px) {
+  .nav-mark-text { gap: 5px; }
+  .nav-mark .wm { font-size: 13px; letter-spacing: 0.06em; }
+  .nav-mark .aff { font-size: 9px; letter-spacing: 0.02em; white-space: normal; line-height: 1.25; max-width: 15em; }
+}
+@media (max-width: 400px) {
+  .nav-mc-mark { width: 60px; height: 60px; }
+  .nav-mark .wm { font-size: 12px; letter-spacing: 0.02em; }
+  .nav-mark .aff { font-size: 8.5px; letter-spacing: 0; }
+}
+@media (max-width: 380px) { .nav-mc-mark { width: 50px; height: 50px; } }
+@media (max-width: 350px) {
+  .nav-mark-text { max-width: 84px; }
+  .nav-mark .wm { white-space: normal; }
+}
