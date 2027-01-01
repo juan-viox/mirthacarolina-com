@@ -33,6 +33,7 @@ window.MC_NAV = `
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="/listings/"      data-en="Listings"      data-es="Propiedades">Listings</a></li>
+        <li><a href="/home-search/"   data-en="Search"        data-es="Buscar">Search</a></li>
         <li><a href="/portfolio/"     data-en="Portfolio"     data-es="Portafolio">Portfolio</a></li>
         <li><a href="/neighborhoods/" data-en="Neighborhoods" data-es="Vecindarios">Neighborhoods</a></li>
         <li><a href="/about/"         data-en="About"         data-es="Sobre Mí">About</a></li>
@@ -61,6 +62,7 @@ window.MC_NAV = `
   </div>
   <ul>
     <li><a href="/listings/"      data-en="Listings"      data-es="Propiedades">Listings</a></li>
+    <li><a href="/home-search/"   data-en="Home Search"   data-es="Buscar Casa">Home Search</a></li>
     <li><a href="/portfolio/"     data-en="Portfolio"     data-es="Portafolio">Portfolio</a></li>
     <li><a href="/neighborhoods/" data-en="Neighborhoods" data-es="Vecindarios">Neighborhoods</a></li>
     <li><a href="/about/"         data-en="About"         data-es="Sobre Mí">About</a></li>
@@ -100,6 +102,7 @@ window.MC_FOOTER = `
         <h5 data-en="NAVIGATE" data-es="NAVEGAR">NAVIGATE</h5>
         <ul>
           <li><a href="/listings/"      data-en="Listings"      data-es="Propiedades">Listings</a></li>
+          <li><a href="/home-search/"   data-en="Home Search"   data-es="Buscar Casa">Home Search</a></li>
           <li><a href="/portfolio/"     data-en="Portfolio"     data-es="Portafolio">Portfolio</a></li>
           <li><a href="/neighborhoods/" data-en="Neighborhoods" data-es="Vecindarios">Neighborhoods</a></li>
           <li><a href="/about/"         data-en="About"         data-es="Sobre Mí">About</a></li>

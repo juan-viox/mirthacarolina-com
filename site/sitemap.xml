@@ -466,6 +466,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/insights/?lang=es"/>
   </url>
 
+  <!-- HOME SEARCH -->
+  <url>
+    <loc>https://mirthacarolina.com/home-search/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mirthacarolina.com/home-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/home-search/?lang=es"/>
+  </url>
+
   <!-- CONTACT -->
   <url>
     <loc>https://mirthacarolina.com/contact/</loc>
