@@ -695,8 +695,6 @@
       // replace() keeps the Back button on this site, not inside the results box
       frame.removeAttribute('loading');
       try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; }
-      var all = document.getElementById('hsAll');
-      if (all) all.href = url;
       // One address or MLS number brings up a home or two, so the list stays short
       frame.parentNode.classList.toggle('is-short', /(StreetNumber|ListingId) Eq/.test(where[0]));
       var typed = el.where.value.trim().toLowerCase();
@@ -720,6 +718,17 @@
     towns.forEach(function (b) {
       b.addEventListener('click', function () { el.where.value = b.dataset.town; search(true); });
     });
+
+    // Full screen opens on this page, so buyers stay on the site
+    var openFull = document.getElementById('hsAll'), closeFull = document.getElementById('hsClose');
+    function full(on) {
+      frame.removeAttribute('loading');
+      frame.parentNode.classList.toggle('is-full', on);
+      (on ? closeFull : openFull).focus();
+    }
+    openFull.addEventListener('click', function () { full(true); });
+    closeFull.addEventListener('click', function () { full(false); });
+    frame.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Escape') full(false); });
 
     fillPrices();
     var params = new URLSearchParams(location.search), given = false;
