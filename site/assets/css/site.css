@@ -2901,6 +2901,7 @@ aside.idx-config strong { color: var(--navy-ink); letter-spacing: 0.12em; text-t
   line-height: 1.65;
   color: var(--charcoal);
 }
+.insights-articles article .src { margin-top: 18px; font-size: 12.5px; line-height: 1.5; }
 @media (max-width: 900px) { .insights-articles .grid { grid-template-columns: 1fr; } }
 
 /* Voice widget partial wrapper */
