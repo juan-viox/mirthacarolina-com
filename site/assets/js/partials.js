@@ -22,7 +22,7 @@ window.MC_NAV = `
 <header class="nav" id="nav" role="banner">
   <div class="nav-shell">
     <a class="nav-mark" href="/" aria-label="Mirtha Carolina — Christie's International Real Estate — Home">
-      <img class="nav-christies-mark" src="/assets/images/christies-international-logo.svg" alt="Christie's International Real Estate" width="178" height="36" decoding="async" />
+      <img class="nav-christies-mark" src="/assets/images/christies-nj-logo.png" alt="Christie's International Real Estate New Jersey" width="1200" height="377" decoding="async" />
       <span class="nav-logo-divider" aria-hidden="true"></span>
       <img class="nav-mc-mark" src="/assets/images/mc-mark-light.png" alt="" width="600" height="600" decoding="async" />
       <span class="nav-mark-text">
@@ -85,7 +85,7 @@ window.MC_FOOTER = `
           Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline.
         </p>
         <a class="christies-lockup" href="https://www.christiesrealestate.com/" target="_blank" rel="noopener" aria-label="Christie's International Real Estate Group">
-          <img class="christies-logo-img" src="/assets/images/christies-international-logo.svg" alt="Christie's International Real Estate" width="178" height="36" loading="lazy" decoding="async" />
+          <img class="christies-logo-img" src="/assets/images/christies-nj-logo.png" alt="Christie's International Real Estate New Jersey" width="1200" height="377" loading="lazy" decoding="async" />
           <span class="christies-caption" data-en="Independently Owned and Operated" data-es="Operada de Forma Independiente">Independently Owned and Operated</span>
         </a>
         <a class="tcm-lockup" href="https://www.tcmrealtygroup.com/" target="_blank" rel="noopener" aria-label="Teresa Minnick Group · TCM Realty Group">

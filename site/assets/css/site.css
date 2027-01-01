@@ -748,10 +748,10 @@ h1, h2, h3, h4, h5, .display, .numeral {
   width: auto;
   max-width: 100%;
 }
-/* Christie's PNG is black-on-transparent — looks correct on the ivory bar as-is */
-.trust-logo.christies img {
-  /* slightly muted to sit alongside the inverted TCM mark */
-}
+/* New Jersey lockup: taller than the old mark, so size it by width to keep the lettering the same size */
+.trust-logo.christies { height: auto; }
+.trust-logo.christies img { width: clamp(228px, 29.6vw, 376px); height: auto; }
+@media (max-width: 720px) { .trust-logo.christies img { width: 208px; } }
 /* TCM PNG is white-on-transparent — invert so it renders dark on ivory */
 .trust-logo.tcm img {
   filter: invert(1);
@@ -3816,3 +3816,12 @@ svg.arrow { display: block; flex-shrink: 0; }
 
 /* LISTINGS — buttons under the live feed */
 .listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
+
+/* Short laptop screens: shrink the home page headline so it stays below the menu */
+@media (min-width: 1000px) and (max-height: 940px) {
+  .hero-headline { font-size: min(8.5vw, 11.4vh, 120px); margin-bottom: 24px; }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-subline { margin-bottom: 30px; }
+  .hero-content { padding-bottom: 9vh; }
+  .hero-license { margin-top: 20px; }
+}
