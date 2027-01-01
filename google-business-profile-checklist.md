@@ -10,7 +10,7 @@ Estimated time: **30–45 minutes** for setup, then **5–10 minutes/week** for 
 Before opening Google Business Profile, decide three things:
 
 ### 1.1 Which Google account?
-Use a **personal Google account** Mirtha controls long-term — NOT the brokerage's shared account, NOT a colleague's. Whatever account claims the listing controls it forever. Recommended: a personal Gmail (or her CSolorzano@christiesrealestategroup.com if it's a real Google Workspace account she controls). If she's never logged into a Google account before, create one first at accounts.google.com.
+Use a **personal Google account** Mirtha controls long-term — NOT the brokerage's shared account, NOT a colleague's. Whatever account claims the listing controls it forever. Recommended: her mirthacarolinarealtor@gmail.com account.
 
 ### 1.2 Business name (exact)
 **Use:** `Mirtha Carolina Solorzano · Christie's International Real Estate`
@@ -50,13 +50,13 @@ Open `https://business.google.com/create` and fill in:
 | Business category | `Real Estate Agent` |
 | Has storefront customers visit? | **No** (select "service-area business") |
 | Service areas | Add the 8 markets: `Holmdel, NJ` · `Red Bank, NJ` · `Rumson, NJ` · `Long Branch, NJ` · `Colts Neck, NJ` · `Middletown, NJ` · `Fair Haven, NJ` · `Little Silver, NJ` · `Atlantic Highlands, NJ`. Optionally add the parent: `Monmouth County, NJ` |
-| Business address | `59 Main Street, Holmdel, NJ 07733` (this is your office; Google will keep this PRIVATE since you're a service-area business — only your service areas show publicly) |
+| Business address | `175 Park Ave, Madison, NJ 07940` (this is your office; Google will keep this PRIVATE since you're a service-area business — only your service areas show publicly) |
 | Phone (primary) | `201-554-7166` (her cell — most callable) |
-| Phone (additional) | `732-444-7575` (office) |
+| Phone (additional) | `201-975-3225` (office) |
 | Website | `https://mirthacarolina.com` |
-| Email | `CSolorzano@christiesrealestategroup.com` |
+| Email | `mirthacarolinarealtor@gmail.com` |
 
-> ⚠️ **Important nuance** — if her brokerage has a master GBP listing for "Christie's International Real Estate Group · Holmdel" at 59 Main Street, her listing using the same address could trigger a duplicate flag. Two safer options: (a) ask the brokerage to add her as a "team member" on their listing AND keep her own (this is supported), or (b) skip listing 59 Main Street as her address and only show service areas (no street address visible publicly).
+> ⚠️ **Important nuance** — if her brokerage has a master GBP listing for "Christie's International Real Estate Group · Madison" at 175 Park Ave, her listing using the same address could trigger a duplicate flag. Two safer options: (a) ask the brokerage to add her as a "team member" on their listing AND keep her own (this is supported), or (b) skip listing 175 Park Ave as her address and only show service areas (no street address visible publicly).
 
 ---
 
@@ -250,10 +250,10 @@ When setting up GBP, Google may ask for any of these. Have them ready:
 | Legal business name | Mirtha Carolina Solorzano (or Christie's International Real Estate Northern New Jersey Inc. if registering as the brokerage entity — solo agent should use her own name) |
 | EIN / SSN | Personal — Mirtha will know |
 | NJ Real Estate License # | _Still needed — Mirtha to provide_ |
-| Office address | 59 Main Street, Holmdel, NJ 07733 |
+| Office address | 175 Park Ave, Madison, NJ 07940 |
 | Cell | 201-554-7166 |
-| Office | 732-444-7575 |
-| Email | CSolorzano@christiesrealestategroup.com |
+| Office | 201-975-3225 |
+| Email | mirthacarolinarealtor@gmail.com |
 | Website | https://mirthacarolina.com |
 | Languages | English, Spanish |
 

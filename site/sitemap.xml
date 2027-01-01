@@ -89,17 +89,6 @@
     <image:image><image:loc>https://mirthacarolina.com/assets/images/willow-5.jpg</image:loc><image:caption>The Willow at Long Branch — open-concept apartment interior with natural light</image:caption></image:image>
   </url>
 
-  <!-- LISTING DETAIL: 30 MELROSE -->
-  <url>
-    <loc>https://mirthacarolina.com/listings/30-melrose/</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mirthacarolina.com/listings/30-melrose/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/listings/30-melrose/?lang=es"/>
-    <image:image><image:loc>https://mirthacarolina.com/assets/images/melrose-1.jpg</image:loc><image:caption>The Lofts · Oceanfront condominium · The Atlantic Club community, Long Branch NJ</image:caption></image:image>
-  </url>
-
   <!-- LISTING DETAIL: 114 WELLINGTON (RENTAL) -->
   <url>
     <loc>https://mirthacarolina.com/listings/114-wellington/</loc>

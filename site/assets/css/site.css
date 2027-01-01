@@ -688,6 +688,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 .trust-logo.tcm img {
   filter: invert(1);
   opacity: 0.92;
+  height: 46%;             /* about 42% of the Christie's logo's width, on request */
 }
 /* Subtle gold rule between the two marks */
 .trust-divider {
@@ -1236,8 +1237,17 @@ h1, h2, h3, h4, h5, .display, .numeral {
   margin-top: 4px;
 }
 
+/* Five cards: the last row stretches so there's no empty slot */
+@media (min-width: 901px) {
+  .portfolio-grid { grid-template-columns: repeat(6, 1fr); }
+  .pf-card { grid-column: span 2; }
+  .pf-card:nth-child(n+4) { grid-column: span 3; aspect-ratio: 15/8; }
+}
 @media (max-width: 900px) {
   .portfolio-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .pf-card:nth-child(5) { grid-column: span 2; aspect-ratio: 5/2; }
 }
 @media (max-width: 560px) {
   .portfolio-grid { grid-template-columns: 1fr; }
@@ -1757,7 +1767,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 .tcm-logo-img {
   display: block;
-  width: 168px;            /* -30% from 240px */
+  width: 100px;            /* about 40% of the Christie's logo's 252px, on request */
   max-width: 100%;
   height: auto;
   /* Official PNG is white-on-transparent. Invert to render dark on the ivory footer
@@ -1778,7 +1788,6 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 @media (max-width: 768px) {
   .tcm-lockup { max-width: 100%; }
-  .tcm-logo-img { width: 154px; }   /* -30% from 220px */
 }
 .footer-contact .item { margin-bottom: 14px; }
 .footer-contact .item .label {
@@ -2229,7 +2238,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 
 /* ==========================================================================
-   LOFTS EDITORIAL · Magazine-spread photo essay for community listing
+   LISTING EDITORIAL · Magazine-spread photo essay for community listing
    Alternating left/right spreads, italic Cormorant captions, champagne
    chapter markers, scroll-driven parallax on .ed-img.
    ========================================================================== */
@@ -2639,6 +2648,13 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 @media (max-width: 1100px) { .features-teaser .teaser-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
 @media (max-width: 600px)  { .features-teaser .teaser-grid { grid-template-columns: 1fr; } }
+
+/* Rows of two or three cards fill the width instead of leaving a gap */
+.teaser-grid.cols-3 { grid-template-columns: repeat(3, 1fr) !important; }
+.teaser-grid.cols-2 { grid-template-columns: repeat(2, 1fr) !important; max-width: 820px; }
+@media (max-width: 820px) {
+  .teaser-grid.cols-3, .teaser-grid.cols-2 { grid-template-columns: 1fr !important; }
+}
 
 /* About teaser */
 .about-teaser {

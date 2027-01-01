@@ -81,7 +81,7 @@ window.MC_FOOTER = `
         <p class="tag-line" data-en="Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline." data-es="Concierge de lujo bilingüe para el Navesink, Rumson, Holmdel y el litoral Atlántico.">
           Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline.
         </p>
-        <a class="christies-lockup" href="https://www.christiesrealestategroup.com/" target="_blank" rel="noopener" aria-label="Christie's International Real Estate Group">
+        <a class="christies-lockup" href="https://www.christiesrealestate.com/" target="_blank" rel="noopener" aria-label="Christie's International Real Estate Group">
           <img class="christies-logo-img" src="/assets/images/christies-international-logo.svg" alt="Christie's International Real Estate" width="178" height="36" loading="lazy" decoding="async" />
           <span class="christies-caption" data-en="Independently Owned and Operated" data-es="Operada de Forma Independiente">Independently Owned and Operated</span>
         </a>
@@ -110,10 +110,10 @@ window.MC_FOOTER = `
 
       <div class="footer-col footer-contact">
         <h5 data-en="THE OFFICE" data-es="LA OFICINA">THE OFFICE</h5>
-        <div class="item"><p class="label" data-en="OFFICE" data-es="OFICINA">OFFICE</p><p class="val">732.444.7575</p></div>
+        <div class="item"><p class="label" data-en="OFFICE" data-es="OFICINA">OFFICE</p><p class="val">201.975.3225</p></div>
         <div class="item"><p class="label" data-en="CELL" data-es="MÓVIL">CELL</p><p class="val">201.554.7166</p></div>
-        <div class="item"><p class="label" data-en="EMAIL" data-es="CORREO">EMAIL</p><p class="val"><a href="mailto:CSolorzano@christiesrealestategroup.com">CSolorzano@christiesrealestategroup.com</a></p></div>
-        <div class="item"><p class="label" data-en="ADDRESS" data-es="DIRECCIÓN">ADDRESS</p><p class="val">59 Main Street, Holmdel, NJ 07733</p></div>
+        <div class="item"><p class="label" data-en="EMAIL" data-es="CORREO">EMAIL</p><p class="val"><a href="mailto:mirthacarolinarealtor@gmail.com">mirthacarolinarealtor@gmail.com</a></p></div>
+        <div class="item"><p class="label" data-en="ADDRESS" data-es="DIRECCIÓN">ADDRESS</p><p class="val">175 Park Ave, Madison, NJ 07940</p></div>
         <div class="item"><p class="label">INSTAGRAM</p><p class="val"><a href="https://www.instagram.com/carolina.therealtor/" target="_blank" rel="noopener">@carolina.therealtor</a></p></div>
       </div>
     </div>

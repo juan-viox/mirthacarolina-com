@@ -4,5 +4,12 @@
   "installCommand": null,
   "framework": null,
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/listings/30-melrose{/}?",
+      "destination": "/listings",
+      "permanent": false
+    }
+  ]
 }
