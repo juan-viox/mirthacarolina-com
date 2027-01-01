@@ -488,8 +488,8 @@
       var msgs = {
         sending:  loc === 'es' ? 'Enviando…' : 'Sending…',
         success:  loc === 'es'
-                  ? 'Gracias. Mirtha responderá el mismo día hábil.'
-                  : 'Thank you. Mirtha will reach out within the same business day.',
+                  ? 'Gracias. Mirtha Carolina responderá el mismo día hábil.'
+                  : 'Thank you. Mirtha Carolina will reach out within the same business day.',
         error:    loc === 'es'
                   ? 'No se pudo enviar. Llama al 201-554-7166 y resolvemos al instante.'
                   : 'Could not send. Call 201-554-7166 and we will resolve immediately.',
@@ -626,6 +626,10 @@
       frame.removeAttribute('loading');
       try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; }
       open.href = url;
+      var all = document.getElementById('hsAll');
+      if (all) all.href = url;
+      // One address or MLS number brings up a home or two, so the list stays short
+      frame.parentNode.classList.toggle('is-short', /(StreetNumber|ListingId) Eq/.test(where[0]));
       var typed = el.where.value.trim().toLowerCase();
       towns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.town.toLowerCase() === typed)); });
       var n = ['min', 'max', 'beds', 'baths', 'kind'].filter(function (k) { return el[k].value; }).length;
