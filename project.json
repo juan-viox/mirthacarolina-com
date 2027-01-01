@@ -36,8 +36,8 @@
     "name": "Christie's International Real Estate Group",
     "fullLegalEntity": "Christie's International Real Estate Northern New Jersey Inc.",
     "team": "Teresa Minnick Group (TCM Realty Group)",
-    "officeAddress": "59 Main Street, Holmdel, NJ 07733",
-    "officePhone": "732-444-7575",
+    "officeAddress": "175 Park Ave, Madison, NJ 07940",
+    "officePhone": "201-975-3225",
     "cellPhone": "201-554-7166",
     "email": "mirthacarolinarealtor@gmail.com",
     "agentProfileUrl": "https://www.christiesrealestategroup.com/realestate/agent/mirtha-carolina-solorzano/",
@@ -169,11 +169,11 @@
     "keywords": "Mirtha Carolina, Carolina Solorzano, Monmouth County realtor, Holmdel realtor, Rumson realtor, Red Bank realtor, Navesink waterfront, bilingual realtor NJ, Spanish speaking realtor New Jersey, Christie's International Real Estate, luxury Jersey Shore, Colts Neck estate, Long Branch Pier Village",
     "schemaType": "RealEstateAgent",
     "geo": {
-      "lat": 40.3676,
-      "lng": -74.1721,
-      "addressLocality": "Holmdel",
+      "lat": 40.7598,
+      "lng": -74.4171,
+      "addressLocality": "Madison",
       "addressRegion": "NJ",
-      "postalCode": "07733"
+      "postalCode": "07940"
     }
   },
   "deployment": {
