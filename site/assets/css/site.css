@@ -230,25 +230,6 @@ h1, h2, h3, h4, h5, .display, .numeral {
   transition: opacity 0.4s ease;
 }
 .nav-mark:hover { opacity: 0.88; }
-.nav-christies-mark {
-  display: block;
-  width: 144px;            /* ~20% larger than MC mark footprint */
-  height: auto;
-  flex-shrink: 0;
-  opacity: 0.95;
-  transition: opacity 0.4s ease;
-  /* Christie's lockup is dark by default — invert to render on navy/hero backgrounds */
-  filter: brightness(0) invert(1);
-}
-.nav-mark:hover .nav-christies-mark { opacity: 1; }
-.nav-logo-divider {
-  display: inline-block;
-  width: 1px;
-  height: 56px;
-  background: var(--champagne, #C4A962);
-  opacity: 0.55;
-  flex-shrink: 0;
-}
 .nav-mc-mark {
   display: block;
   width: 120px;
@@ -283,8 +264,6 @@ h1, h2, h3, h4, h5, .display, .numeral {
   opacity: 0.82;
 }
 @media (max-width: 720px) {
-  .nav-christies-mark { width: 106px; height: auto; }
-  .nav-logo-divider { height: 32px; }
   .nav-mc-mark { width: 88px; height: 88px; }
   .nav-mark { gap: 10px; }
   .nav-mark .wm { font-size: 14px; letter-spacing: 0.14em; }
@@ -473,21 +452,19 @@ h1, h2, h3, h4, h5, .display, .numeral {
   .nav-right { gap: 16px; }
   .nav-burger { display: flex; flex-shrink: 0; }
 }
-/* Phones: EN/ES sits under the menu button, clear of the name. It is also in
-   the menu. */
+/* Phones: EN/ES sits right beside the menu button. */
 @media (max-width: 600px) {
-  .nav .lang-toggle { position: absolute; right: var(--gutter); top: 94px; padding: 2px; }
+  .nav-right { gap: 12px; }
+  .nav .lang-toggle { flex-shrink: 0; padding: 2px; }
   .nav .lang-pill { padding: 5px 10px; font-size: 10px; line-height: 1.4; }
   .nav-shell { gap: 10px; }
 }
 @media (max-width: 480px) {
   .nav-mark { gap: 8px; }
-  .nav-christies-mark { width: 92px; }
   .nav-mc-mark { width: 72px; height: 72px; }
   .nav-mark .wm { font-size: 12.5px; }
 }
 @media (max-width: 350px) {
-  .nav-christies-mark { width: 80px; }
   .nav-mc-mark { width: 56px; height: 56px; }
   .nav-mark .wm { font-size: 11px; }
 }
@@ -3807,6 +3784,26 @@ svg.arrow { display: block; flex-shrink: 0; }
 }
 
 .hs-bar input:focus-visible { outline: 2px solid var(--champagne-dk); outline-offset: 2px; }
+
+/* Brokerage name right under Mirtha's name in the header */
+.nav-mark-text { gap: 7px; }
+.nav-mark .wm { white-space: nowrap; }
+.nav-mark .aff { font-size: 10.5px; letter-spacing: 0.08em; white-space: nowrap; opacity: 1; }
+@media (max-width: 600px) {
+  .nav-mark-text { gap: 5px; }
+  .nav-mark .wm { font-size: 13px; letter-spacing: 0.06em; }
+  .nav-mark .aff { font-size: 9px; letter-spacing: 0.02em; white-space: normal; line-height: 1.25; max-width: 15em; }
+}
+@media (max-width: 400px) {
+  .nav-mc-mark { width: 60px; height: 60px; }
+  .nav-mark .wm { font-size: 12px; letter-spacing: 0.02em; }
+  .nav-mark .aff { font-size: 8.5px; letter-spacing: 0; }
+}
+@media (max-width: 380px) { .nav-mc-mark { width: 50px; height: 50px; } }
+@media (max-width: 350px) {
+  .nav-mark-text { max-width: 84px; }
+  .nav-mark .wm { white-space: normal; }
+}
 
 /* LISTINGS — buttons under the live feed */
 .listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
