@@ -83,7 +83,7 @@ window.MC_FOOTER = `
         <p class="tag-line" data-en="Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline." data-es="Concierge de lujo bilingüe para el Navesink, Rumson, Holmdel y el litoral Atlántico.">
           Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline.
         </p>
-        <a class="christies-lockup" href="https://www.christiesrealestate.com/real-estate-agents/mirtha-solorzano/39992/" target="_blank" rel="noopener" aria-label="Mirtha Carolina at Christie's International Real Estate">
+        <a class="christies-lockup" href="/home-search/" aria-label="Christie's International Real Estate — search homes with Mirtha Carolina">
           <img class="christies-logo-img" src="/assets/images/christies-nj-logo.png" alt="Christie's International Real Estate New Jersey" width="1200" height="377" loading="lazy" decoding="async" />
           <span class="christies-caption" data-en="Independently Owned and Operated" data-es="Operada de Forma Independiente">Independently Owned and Operated</span>
         </a>
