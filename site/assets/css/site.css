@@ -511,7 +511,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
    HERO — SCROLL-DRIVEN CANVAS
    ========================================================================== */
 .hero {
-  height: 150vh;
+  height: 100vh;
   background: var(--navy-deep);
   position: relative;
 }
@@ -531,7 +531,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   object-fit: cover;
 }
 .hero-fallback {
-  background-image: url('/assets/images/hero-fallback.jpg'), linear-gradient(180deg, #0B1F3A 0%, #162B4A 55%, #30466E 100%);
+  background-image: url('/assets/images/hero-waterfront.jpg'), linear-gradient(180deg, #0B1F3A 0%, #162B4A 55%, #30466E 100%);
   background-size: cover;
   background-position: center;
   z-index: 0;
@@ -713,7 +713,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 
 @media (max-width: 768px) {
-  .hero { height: 135vh; }
+  .hero { height: 100vh; }
   .hero-meta { display: none; }
   .hero-scroll-cue { right: 16px; }
   .hero-headline { font-size: clamp(40px, 10vw, 60px); }
@@ -3818,6 +3818,7 @@ svg.arrow { display: block; flex-shrink: 0; }
 .quick-lead .fine { font-family: var(--ff-body); font-size: 13px; line-height: 1.5; color: var(--navy-deep); }
 .quick-status { font-family: var(--ff-body); font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--navy-deep); }
 .quick-status:empty { display: none; }
+.quick-status a { text-decoration: underline; text-underline-offset: 3px; }
 .quick-lead.is-closed .field, .quick-lead.is-closed .fine { display: none; }
 @media (max-width: 1000px) { .quick-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {

@@ -41,5 +41,16 @@
       "destination": "/listings",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/reports/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
