@@ -3786,3 +3786,11 @@ svg.arrow { display: block; flex-shrink: 0; }
   .hs-embed iframe { height: 2700px; }
   .hs-all .cta { width: 100%; justify-content: center; padding-left: 12px; padding-right: 12px; letter-spacing: 0.1em; }
 }
+
+/* Home search results, full screen without leaving the site */
+.hs-full-bar { display: none; }
+html:has(.hs-embed.is-full) { overflow: hidden; }
+.hs-embed.is-full { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column; margin: 0; max-width: none; height: auto; border: 0; background: var(--navy-deep); }
+.hs-embed.is-full .hs-full-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; font-family: var(--ff-display); font-size: 18px; color: var(--ivory-cream); }
+.hs-full-bar button { min-height: 44px; padding: 0 20px; border: 1px solid var(--champagne); background: none; color: var(--ivory-cream); font-family: var(--ff-body); font-size: 12px; letter-spacing: 0.16em; cursor: pointer; }
+.hs-embed.is-full iframe { flex: 1; width: 100%; height: auto; min-height: 0; max-height: none; }
