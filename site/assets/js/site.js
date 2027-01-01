@@ -215,7 +215,8 @@
     gsap.from('.hero-eyebrow', { autoAlpha: 0, y: 24, duration: 1.1, delay: 0.3, ease: 'power3.out' });
     gsap.from('.hero-headline', { autoAlpha: 0, y: 44, duration: 1.4, delay: 0.5, ease: 'power3.out' });
     gsap.from('.hero-subline',  { autoAlpha: 0, y: 28, duration: 1.2, delay: 0.85, ease: 'power3.out' });
-    gsap.from('.hero-ctas .cta', { autoAlpha: 0, y: 20, duration: 1, delay: 1.05, stagger: 0.12, ease: 'power3.out' });
+    // Animate the row, not .cta: its CSS transition left the buttons stuck hidden
+    gsap.from('.hero-actions', { autoAlpha: 0, y: 20, duration: 1, delay: 1.05, ease: 'power3.out' });
     gsap.from('.hero-scroll-cue', { autoAlpha: 0, duration: 1, delay: 1.4 });
   }
 
@@ -519,46 +520,143 @@
 
   /* Home search: builds a filtered link to Mirtha's own FlexMLS search page. */
   function initHomeSearch() {
+    function es() { return typeof window.MC_getLocale === 'function' && window.MC_getLocale() === 'es'; }
+    function placeholders() {
+      document.querySelectorAll('[data-ph-en]').forEach(function (el) {
+        el.placeholder = el.getAttribute(es() ? 'data-ph-es' : 'data-ph-en');
+      });
+    }
+    placeholders();
+    if (!window.MC_hsLocaleBound) {
+      window.MC_hsLocaleBound = true;
+      new MutationObserver(placeholders).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+
     var form = document.getElementById('mcHomeSearch');
     if (!form || form.dataset.mcBound) return;
     form.dataset.mcBound = '1';
     var BASE = 'https://my.flexmls.com/MirthaSolorzano/search/idx_links/default/listings';
+    var KIND = {
+      single: "PropertySubType Eq 'Single Family Residence'",
+      condo: "PropertySubType Eq 'Condominium'",
+      adult: "PropertySubType Eq 'Adult Community'"
+    };
+    var PRICES = {
+      A: [200000, 300000, 400000, 500000, 600000, 750000, 900000, 1000000, 1250000, 1500000, 2000000, 3000000, 5000000],
+      F: [1500, 2000, 2500, 3000, 3500, 4000, 5000, 7500, 10000]
+    };
+    var FIELDS = ['where', 'type', 'min', 'max', 'beds', 'baths', 'kind'];
+    var el = form.elements;
     var frame = document.getElementById('hsFrame');
     var open = document.getElementById('hsOpen');
     var status = form.querySelector('.hs-status');
+    var toggle = form.querySelector('.hs-toggle');
     var towns = document.querySelectorAll('.hs-town');
+    var townNames = {};
+    document.querySelectorAll('#hs-towns option').forEach(function (o) { townNames[o.value.toLowerCase()] = o.value; });
 
-    function search() {
-      var es = typeof window.MC_getLocale === 'function' && window.MC_getLocale() === 'es';
-      var where = form.where.value.replace(/,?\s*(nj|new jersey)\.?(?=\s|$)/i, '').trim();
-      var zip = where.match(/\b\d{5}\b/);
-      var max = parseInt(form.max.value.replace(/[^\d]/g, ''), 10);
-      var f = ["MlsStatus Eq 'Active'", "PropertyType Eq '" + form.type.value + "'"];
-      if (/\d/.test(where) && !zip) {
-        status.textContent = es ? 'Escribe una ciudad o un ZIP de 5 dígitos.' : 'Enter a town or a 5-digit ZIP.';
-        form.where.focus();
+    function fillPrices() {
+      ['min', 'max'].forEach(function (n) {
+        while (el[n].options.length > 1) el[n].remove(1);
+        PRICES[el.type.value].forEach(function (v) { el[n].add(new Option('$' + v.toLocaleString('en-US'), v)); });
+      });
+      // Multi-family and land are for-sale categories in the MLS
+      Array.prototype.forEach.call(el.kind.options, function (o) {
+        o.disabled = el.type.value === 'F' && (o.value === 'multi' || o.value === 'land');
+      });
+      if (el.kind.selectedOptions[0] && el.kind.selectedOptions[0].disabled) el.kind.value = '';
+    }
+
+    function title(s) { return s.toLowerCase().replace(/(^|[ -])[a-z]/g, function (c) { return c.toUpperCase(); }); }
+
+    // Turns the search box into Flexmls filters
+    function place(raw) {
+      var s = raw.replace(/[^\w\s,.#-]/g, '').replace(/,?\s*\b(nj|new jersey)\b\.?/i, '').replace(/\s+/g, ' ').trim();
+      if (!s) return ["CountyOrParish Eq 'Monmouth'"];
+      if (/^\d{8}$/.test(s)) return ["ListingId Eq '" + s + "'"];
+      if (/^\d{5}$/.test(s)) return ["PostalCode Eq '" + s + "'"];
+      var zip = s.match(/[ ,]+(\d{5})$/);
+      if (zip) s = s.slice(0, zip.index);
+      var addr = s.match(/^(\d+[a-z]?)\s+([^,#]+)(?:[^,]*,\s*([^,]+))?/i);
+      var out = [];
+      if (addr) {
+        var street = addr[2].trim(), town = (addr[3] || '').trim();
+        if (!town) Object.keys(townNames).forEach(function (n) {
+          var at = street.toLowerCase().lastIndexOf(' ' + n);
+          if (at > 0 && at + n.length + 1 === street.length && n.length > town.length) town = n;
+        });
+        if (town && !addr[3]) street = street.slice(0, -town.length).trim();
+        street = street.replace(/\./g, '').replace(/^(n|s|e|w|ne|nw|se|sw|north|south|east|west)\s+(?=\S+\s+\S)/i, '')
+          .replace(/\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln|court|ct|place|pl|boulevard|blvd|terrace|ter|way|circle|cir|parkway|pkwy|highway|hwy)(\s+(apt|unit)?\s*\w+)?$/i, '');
+        out.push("StreetNumber Eq '" + addr[1] + "'", "StreetName Eq '*" + title(street) + "*'");
+        if (town && /^[a-z .-]+$/i.test(town)) out.push("City Eq '" + title(town) + "'");
+      } else {
+        s = title(s.split(',')[0].trim());
+        if (!/[a-z]/i.test(s)) return null;
+        out.push(townNames[s.toLowerCase()] ? "City Eq '" + townNames[s.toLowerCase()] + "'"
+          : "(City Eq '" + s + "' Or SubdivisionName Eq '*" + s + "*')");
+      }
+      if (zip) out.push("PostalCode Eq '" + zip[1] + "'");
+      return out;
+    }
+
+    function search(scroll) {
+      var where = place(el.where.value);
+      if (!where) {
+        status.textContent = es() ? 'Escribe una dirección, ciudad, vecindario o ZIP.' : 'Enter an address, city, neighborhood or ZIP.';
+        el.where.focus();
+        return;
+      }
+      if (el.min.value && el.max.value && +el.min.value > +el.max.value) {
+        status.textContent = es() ? 'El precio mínimo es mayor que el máximo.' : 'The minimum price is higher than the maximum.';
         return;
       }
       status.textContent = '';
-      if (zip) f.push("PostalCode Eq '" + zip[0] + "'");
-      else if (where) {
-        where = where.toLowerCase().replace(/[^a-z .-]/g, '').replace(/(^|[ -])[a-z]/g, function (c) { return c.toUpperCase(); });
-        f.push("City Eq '" + where + "'");
-      } else f.push("CountyOrParish Eq 'Monmouth'");
-      if (max > 0) f.push('ListPrice Le ' + max + '.00');
-      if (form.beds.value) f.push('BedsTotal Ge ' + form.beds.value);
-      var url = BASE + '?_filter=' + encodeURIComponent(f.join(' And ')).replace(/'/g, '%27');
+      var kind = el.kind.value;
+      var f = ["MlsStatus Eq 'Active'", "PropertyType Eq '" + (kind === 'multi' ? 'D' : kind === 'land' ? 'C' : el.type.value) + "'"].concat(where);
+      if (KIND[kind]) f.push(KIND[kind]);
+      if (el.min.value) f.push('ListPrice Ge ' + el.min.value + '.00');
+      if (el.max.value) f.push('ListPrice Le ' + el.max.value + '.00');
+      if (kind !== 'land') {
+        if (el.beds.value) f.push('BedsTotal Ge ' + el.beds.value);
+        if (el.baths.value) f.push('BathsTotal Ge ' + el.baths.value);
+      }
+      var url = BASE + '?_filter=' + encodeURIComponent(f.join(' And ')).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\*/g, '%2A');
       // replace() keeps the Back button on this site, not inside the results box
       frame.removeAttribute('loading');
       try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; }
       open.href = url;
-      towns.forEach(function (b) { b.setAttribute('aria-pressed', String(!zip && b.dataset.town === where)); });
-      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var typed = el.where.value.trim().toLowerCase();
+      towns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.town.toLowerCase() === typed)); });
+      var n = ['min', 'max', 'beds', 'baths', 'kind'].filter(function (k) { return el[k].value; }).length;
+      toggle.dataset.count = n || '';
+      // Keep the search in the address so it can be shared or refreshed
+      var q = FIELDS.filter(function (k) { return el[k].value && !(k === 'type' && el[k].value === 'A'); })
+        .map(function (k) { return k + '=' + encodeURIComponent(el[k].value.trim()); }).join('&');
+      try { history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '')); } catch (e) { /* address stays as is */ }
+      if (scroll) document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    form.addEventListener('submit', function (e) { e.preventDefault(); search(); });
-    towns.forEach(function (b) {
-      b.addEventListener('click', function () { form.where.value = b.dataset.town; search(); });
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); search(true); });
+    el.type.addEventListener('change', fillPrices);
+    form.querySelectorAll('select').forEach(function (s) { s.addEventListener('change', function () { search(false); }); });
+    toggle.addEventListener('click', function () {
+      toggle.setAttribute('aria-expanded', String(form.classList.toggle('filters-open')));
     });
+    form.querySelector('.hs-reset').addEventListener('click', function () { form.reset(); fillPrices(); search(false); });
+    towns.forEach(function (b) {
+      b.addEventListener('click', function () { el.where.value = b.dataset.town; search(true); });
+    });
+
+    fillPrices();
+    var params = new URLSearchParams(location.search), given = false;
+    if (params.get('type') === 'F') { el.type.value = 'F'; fillPrices(); given = true; }
+    FIELDS.forEach(function (k) {
+      if (k === 'type' || !params.get(k)) return;
+      el[k].value = params.get(k).slice(0, 80);
+      if (el[k].value) given = true; else if (el[k].tagName === 'SELECT') el[k].value = '';
+    });
+    if (given) search(!!params.get('where'));
   }
 
   function boot() {

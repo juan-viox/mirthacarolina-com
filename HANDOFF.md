@@ -114,7 +114,10 @@ case-study.*, proposal.html, competitive-report.html, *.json   Sales and researc
 | `seashore` | Seashore | Editorial; `seashore-tcm-1..3.jpg` + logo |
 | `atlantic-club` | Atlantic Club | Editorial; hero `ac-tcm-1.jpg`, `ac-tcm-1..8.jpg` |
 | `long-branch-rental` | Willow at Long Branch | Editorial; `willow-tcm-1/2.png` |
-| `114-wellington`, `522-amboy`, `537-s-atlantic`, `55-lower-main` | Other listings | Standard layout |
+
+`/listings` also shows the live Flexmls feed of Mirtha's Christie's office. The old `114-wellington`, `522-amboy`, `537-s-atlantic` and `55-lower-main` pages were removed (closed in the MLS or not found) and redirect to `/listings`.
+
+`/home-search` turns the search box and filters into a Flexmls `_filter` URL (`initHomeSearch()` in `site.js`) and shows it in an iframe. The home page box sends visitors there with `?where=`.
 
 Listing images and copy come from the matching pages on tcmrealtygroup.com when Juan provides a link.
 

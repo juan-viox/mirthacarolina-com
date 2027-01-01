@@ -10,6 +10,26 @@
       "source": "/listings/30-melrose{/}?",
       "destination": "/listings",
       "permanent": false
+    },
+    {
+      "source": "/listings/55-lower-main{/}?",
+      "destination": "/listings",
+      "permanent": false
+    },
+    {
+      "source": "/listings/537-s-atlantic{/}?",
+      "destination": "/listings",
+      "permanent": false
+    },
+    {
+      "source": "/listings/114-wellington{/}?",
+      "destination": "/listings",
+      "permanent": false
+    },
+    {
+      "source": "/listings/522-amboy{/}?",
+      "destination": "/listings",
+      "permanent": false
     }
   ]
 }

@@ -89,49 +89,9 @@
     <image:image><image:loc>https://mirthacarolina.com/assets/images/willow-5.jpg</image:loc><image:caption>The Willow at Long Branch — open-concept apartment interior with natural light</image:caption></image:image>
   </url>
 
-  <!-- LISTING DETAIL: 114 WELLINGTON (RENTAL) -->
-  <url>
-    <loc>https://mirthacarolina.com/listings/114-wellington/</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mirthacarolina.com/listings/114-wellington/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/listings/114-wellington/?lang=es"/>
-    <image:image><image:loc>https://mirthacarolina.com/assets/images/wellington-matawan-1.jpg</image:loc><image:caption>114 Wellington Place — residential rental in Matawan NJ</image:caption></image:image>
-  </url>
 
-  <!-- LISTING DETAIL: 55 LOWER MAIN -->
-  <url>
-    <loc>https://mirthacarolina.com/listings/55-lower-main/</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mirthacarolina.com/listings/55-lower-main/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/listings/55-lower-main/?lang=es"/>
-    <image:image><image:loc>https://mirthacarolina.com/assets/images/lower-main-aberdeen-1.jpg</image:loc><image:caption>55 Lower Main Street — residential offering in Aberdeen NJ</image:caption></image:image>
-  </url>
 
-  <!-- LISTING DETAIL: 537 S ATLANTIC LUXURY -->
-  <url>
-    <loc>https://mirthacarolina.com/listings/537-s-atlantic/</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mirthacarolina.com/listings/537-s-atlantic/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/listings/537-s-atlantic/?lang=es"/>
-    <image:image><image:loc>https://mirthacarolina.com/assets/images/atlantic-aberdeen-1.jpg</image:loc><image:caption>537 South Atlantic Avenue — luxury residential offering, Aberdeen NJ · Christie's International network</image:caption></image:image>
-  </url>
 
-  <!-- LISTING DETAIL: 522 AMBOY COMMERCIAL -->
-  <url>
-    <loc>https://mirthacarolina.com/listings/522-amboy/</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mirthacarolina.com/listings/522-amboy/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mirthacarolina.com/listings/522-amboy/?lang=es"/>
-    <image:image><image:loc>https://mirthacarolina.com/assets/images/amboy-keyport-1.jpg</image:loc><image:caption>522 Amboy Avenue, Unit B — commercial real estate in Keyport NJ</image:caption></image:image>
-  </url>
 
   <!-- PORTFOLIO INDEX -->
   <url>
