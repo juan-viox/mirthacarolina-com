@@ -468,10 +468,11 @@ h1, h2, h3, h4, h5, .display, .numeral {
   .nav-right { gap: 16px; }
   .nav-burger { display: flex; flex-shrink: 0; }
 }
-/* Phones: EN/ES lives in the menu, and the lockup shrinks to leave room
-   for the menu button. */
+/* Phones: EN/ES sits under the menu button, clear of the name. It is also in
+   the menu. */
 @media (max-width: 600px) {
-  .nav .lang-toggle { display: none; }
+  .nav .lang-toggle { position: absolute; right: var(--gutter); top: 94px; padding: 2px; }
+  .nav .lang-pill { padding: 5px 10px; font-size: 10px; line-height: 1.4; }
   .nav-shell { gap: 10px; }
 }
 @media (max-width: 480px) {
@@ -3637,9 +3638,6 @@ aside.idx-config strong { color: var(--navy-ink); letter-spacing: 0.12em; text-t
 /* The icon's artwork sits on its own midline; drop the inherited inline gap. */
 svg.arrow { display: block; flex-shrink: 0; }
 .teaser-card .more { align-items: center; }
-
-/* The logo file has its own ivory background. Blend it into the footer. */
-.footer-mc-lockup img { filter: brightness(1.15); mix-blend-mode: multiply; }
 
 /* Footer EN/ES matches the header pill. */
 .footer-lang {

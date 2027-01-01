@@ -76,7 +76,7 @@ window.MC_FOOTER = `
     <div class="footer-grid">
       <div class="footer-col footer-mark">
         <a class="footer-mc-lockup" href="/" aria-label="Mirtha Carolina">
-          <img src="/assets/images/mc-logo.png" alt="Mirtha Carolina · Christie's International Real Estate" width="1024" height="1024" loading="lazy" decoding="async" />
+          <img src="/assets/images/mc-logo-transparent.png" alt="Mirtha Carolina · Christie's International Real Estate" width="840" height="840" loading="lazy" decoding="async" />
         </a>
         <span class="aff" data-en="MONMOUTH COUNTY, NJ" data-es="CONDADO DE MONMOUTH, NJ">MONMOUTH COUNTY, NJ</span>
         <p class="tag-line" data-en="Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline." data-es="Concierge de lujo bilingüe para el Navesink, Rumson, Holmdel y el litoral Atlántico.">
