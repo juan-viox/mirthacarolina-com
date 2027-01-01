@@ -1,6 +1,6 @@
 # HANDOFF — mirthacarolina.com
 
-Everything an incoming agent or developer needs to take over Mirtha Carolina's realtor site, its CRM, and its voice agent. Last updated **2026-11-01** (HEAD `59c7c26`).
+Everything an incoming agent or developer needs to take over Mirtha Carolina's realtor site, its CRM, and its voice agent. Last updated **2027-01-01**.
 
 > **No secrets in this file or this repo.** Every key lives in Vercel env vars or the owner's "API Keys" Apple Note. Never put a key in anything under `site/`, because everything there is public.
 
@@ -16,8 +16,8 @@ Everything an incoming agent or developer needs to take over Mirtha Carolina's r
 | Site repo | https://github.com/juan-viox/mirthacarolina-com (branch `main`) |
 | Vercel project (site) | `carolina-realtor-monmouth`, team `vio-x-bergsify` (`prj_NahlJAJc2lOpPziGdfDv7fpY5kpb`) |
 | CRM | https://crm.mirthacarolina.com, Vercel project `mirtha-crm` (`prj_vgCBkdLLenig2ZnVbdPgiUtlzV0I`) |
-| Local working copy | `~/Library/CloudStorage/OneDrive-VioXAI/Claude/cinematic-sites/output/carolina-realtor-monmouth` |
-| CRM repo (private) | https://github.com/juan-viox/mirtha-crm, local copy `…/cinematic-sites/output/mirtha-crm` |
+| Local working copy | `~/Projects/mirthacarolina-com` (code lives in `~/Projects`, not OneDrive, since the OneDrive failure of 2026-12-03) |
+| CRM repo (private) | https://github.com/juan-viox/mirtha-crm, local copy `~/Projects/mirtha-crm`. **CRM-specific handoff:** [mirtha-crm/HANDOFF.md](https://github.com/juan-viox/mirtha-crm/blob/main/HANDOFF.md) |
 
 ---
 
@@ -137,10 +137,10 @@ Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacar
 - **Site env vars (Vercel, carolina-realtor-monmouth):** `CRM_URL` (= `https://crm.mirthacarolina.com`) and `SITE_API_KEY`. Set them through the Vercel REST API or dashboard. **Don't pipe them through `echo | vercel env add`**, because that once saved literal quotes and `\n` into the values.
 - `api/lead.js` splits the name into firstName/lastName and folds neighborhood, listing, message and locale into the description. The CRM then creates a contact and a deal in the **Inquiry** stage.
 - `api/voice-call.js` requires a phone number and adds the intent and summary to the transcript.
-- **CRM app:** a clone of https://github.com/juan-viox/viox-crm (Next.js 16 + Supabase, multi-tenant schema with `organizations` / `cinematic_sites`). The branding and real-estate pipeline stages are set in `src/crm.config.ts`. The ingest routes require `x-api-key == SITE_API_KEY`. The schema and seed were applied from `MIGRATION-RUN-THIS.sql`.
+- **CRM app:** a clone of https://github.com/juan-viox/viox-crm (Next.js 15.5 + Supabase, multi-tenant schema with `organizations` / `cinematic_sites`). The branding and real-estate pipeline stages are set in `src/crm.config.ts`. The ingest routes require `x-api-key == SITE_API_KEY`. The schema and seed were applied from `MIGRATION-RUN-THIS.sql`.
 - **The domain:** `crm.mirthacarolina.com` uses a Cloudflare CNAME to Vercel and is verified.
 - **ThemeProvider fix:** `src/components/shared/ThemeProvider.tsx` always renders the Provider. This fixed a crash from `useTheme` running outside the provider during SSR. The fix was also merged upstream in [juan-viox/viox-crm#1](https://github.com/juan-viox/viox-crm/pull/1), so it no longer causes conflicts when you pull from `upstream`.
-- **CRM source repo:** https://github.com/juan-viox/mirtha-crm (private). `origin` is that repo and `upstream` is `juan-viox/viox-crm`. Production deploys automatically when `main` is pushed, because the repo is connected to the `mirtha-crm` Vercel project. `.env.local` is not committed. The committed `MIGRATION-RUN-THIS.sql` has a placeholder for the seed API key, and the real copy is `MIGRATION-RUN-THIS.local.sql`, which is gitignored and kept only locally.
+- **CRM source repo:** https://github.com/juan-viox/mirtha-crm (private). `origin` is that repo and `upstream` is `juan-viox/viox-crm`. Production deploys automatically when `main` is pushed, because the repo is connected to the `mirtha-crm` Vercel project. `.env.local` is not committed. The committed `MIGRATION-RUN-THIS.sql` has a placeholder for the seed API key, The unredacted local copy was lost with the old OneDrive folder; the real value is `SITE_API_KEY` in Vercel. Full CRM details: [mirtha-crm/HANDOFF.md](https://github.com/juan-viox/mirtha-crm/blob/main/HANDOFF.md).
 - Mirtha's CRM account: confirmed (mirtha.c.solorzano@gmail.com, role owner, created 2026-04-27). She is the only owner; `/signup` now refuses anyone else, so add staff from Settings → Team.
 - **API auth:** middleware lets every `/api/*` path through, so each route checks auth itself. Internal routes call `requireStaff()` from `src/lib/require-staff.ts` (team invite: owner/admin only); `ingest/*` uses `SITE_API_KEY`; `branding` is public. Any new route must do one of these. Shipped 2026-11-02 (mirtha-crm e47d4d7, upstream [juan-viox/viox-crm#2](https://github.com/juan-viox/viox-crm/pull/2)).
 - **Blotato social page:** built on branch `feat/blotato-social` (sidebar → Social; key in `BLOTATO_API_KEY` server env). Not merged: needs Mirtha's own Blotato key — the key in the API Keys note is connected to DreamersJoy's accounts.
@@ -180,4 +180,4 @@ Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacar
 - **Editorial captions** clip unless they sit inside `.ed-img-mask`, and the overflow must stay on the mask, not on the frame.
 - **Burger menu stopped opening on mobile:** the handler stacked up across repeated `initNav` calls. The fix is the idempotency flag. Keep every new init idempotent.
 - **Stale alias:** if the live site doesn't match the latest deploy, re-alias it (§3).
-- `git status` may show a modified mode (644→755) on every file. That comes from OneDrive changing permissions and has no content change. Don't commit it (`git config core.fileMode false` silences it).
+- `git status` may show a modified mode (644→755) on every file. That came from OneDrive changing permissions (only in old OneDrive copies) and has no content change. Don't commit it (`git config core.fileMode false` silences it).
