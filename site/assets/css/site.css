@@ -688,7 +688,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 .trust-logo.tcm img {
   filter: invert(1);
   opacity: 0.92;
-  height: 55%;             /* half the width of the Christie's logo beside it, on request */
+  height: 46%;             /* about 42% of the Christie's logo's width, on request */
 }
 /* Subtle gold rule between the two marks */
 .trust-divider {
