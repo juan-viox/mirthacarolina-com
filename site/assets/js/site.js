@@ -216,7 +216,7 @@
     gsap.from('.hero-headline', { autoAlpha: 0, y: 44, duration: 1.4, delay: 0.5, ease: 'power3.out' });
     gsap.from('.hero-subline',  { autoAlpha: 0, y: 28, duration: 1.2, delay: 0.85, ease: 'power3.out' });
     // Animate the row, not .cta: its CSS transition left the buttons stuck hidden
-    gsap.from('.hero-actions', { autoAlpha: 0, y: 20, duration: 1, delay: 1.05, ease: 'power3.out' });
+    gsap.from('.hero-ctas', { autoAlpha: 0, y: 20, duration: 1, delay: 1.05, ease: 'power3.out' });
     gsap.from('.hero-scroll-cue', { autoAlpha: 0, duration: 1, delay: 1.4 });
   }
 

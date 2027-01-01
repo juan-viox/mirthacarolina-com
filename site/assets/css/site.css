@@ -3794,25 +3794,7 @@ svg.arrow { display: block; flex-shrink: 0; }
   .hs-town { flex: none; }
 }
 
-/* Home page search box */
-.hero-search { display: flex; max-width: 640px; margin-bottom: 24px; }
-.hero-search input { flex: 1; min-width: 0; height: 56px; padding: 0 18px; font-family: var(--ff-body); font-size: 16px; color: var(--navy-deep); background: var(--ivory-cream); border: 0; border-radius: 0; }
-.hero-search input::placeholder { color: #5A6474; opacity: 1; }
-.hero-search .hs-go { height: 56px; }
-.hero-search input:focus-visible, .hs-bar input:focus-visible { outline: 2px solid var(--champagne-dk); outline-offset: 2px; }
-@media (max-width: 600px) {
-  .hero-search { margin-bottom: 18px; }
-  .hero-search input { height: 52px; padding: 0 14px; }
-  .hero-search .hs-go { height: 52px; padding: 0 16px; letter-spacing: 0.08em; }
-}
-
-@media (min-width: 1200px) {
-  .hero-actions { display: flex; align-items: center; gap: 20px; }
-  .hero-search { flex: 0 1 560px; margin-bottom: 0; }
-  .hero-actions .hero-ctas { flex: none; flex-wrap: nowrap; }
-}
-/* Short phones: the menu already has these links, so the headline keeps its room */
-@media (max-width: 600px) and (max-height: 740px) { .hero-actions .hero-ctas { display: none; } }
+.hs-bar input:focus-visible { outline: 2px solid var(--champagne-dk); outline-offset: 2px; }
 
 /* LISTINGS — buttons under the live feed */
 .listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
