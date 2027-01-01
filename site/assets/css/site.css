@@ -3791,3 +3791,12 @@ svg.arrow { display: block; flex-shrink: 0; }
 
 /* LISTINGS — buttons under the live feed */
 .listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
+
+/* Logo strip under the hero: one logo now, so the band is slim */
+.trust-bar { padding: 14px 0; }
+.trust-bar .trust-logo { height: auto; }
+.trust-bar .trust-logo.tcm img { height: 26px; }
+@media (max-width: 720px) {
+  .trust-bar { padding: 12px 0; }
+  .trust-bar .trust-logo.tcm img { height: 19px; }
+}
