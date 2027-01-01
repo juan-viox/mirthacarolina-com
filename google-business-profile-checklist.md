@@ -10,7 +10,7 @@ Estimated time: **30–45 minutes** for setup, then **5–10 minutes/week** for 
 Before opening Google Business Profile, decide three things:
 
 ### 1.1 Which Google account?
-Use a **personal Google account** Mirtha controls long-term — NOT the brokerage's shared account, NOT a colleague's. Whatever account claims the listing controls it forever. Recommended: a personal Gmail (or her mirthacarolina@christiesrealestatenj.com if it's a real Google Workspace account she controls). If she's never logged into a Google account before, create one first at accounts.google.com.
+Use a **personal Google account** Mirtha controls long-term — NOT the brokerage's shared account, NOT a colleague's. Whatever account claims the listing controls it forever. Recommended: a personal Gmail (or her mirthacarolinarealtor@gmail.com if it's a real Google Workspace account she controls). If she's never logged into a Google account before, create one first at accounts.google.com.
 
 ### 1.2 Business name (exact)
 **Use:** `Mirtha Carolina Solorzano · Christie's International Real Estate`
@@ -54,7 +54,7 @@ Open `https://business.google.com/create` and fill in:
 | Phone (primary) | `201-554-7166` (her cell — most callable) |
 | Phone (additional) | `732-444-7575` (office) |
 | Website | `https://mirthacarolina.com` |
-| Email | `mirthacarolina@christiesrealestatenj.com` |
+| Email | `mirthacarolinarealtor@gmail.com` |
 
 > ⚠️ **Important nuance** — if her brokerage has a master GBP listing for "Christie's International Real Estate Group · Holmdel" at 59 Main Street, her listing using the same address could trigger a duplicate flag. Two safer options: (a) ask the brokerage to add her as a "team member" on their listing AND keep her own (this is supported), or (b) skip listing 59 Main Street as her address and only show service areas (no street address visible publicly).
 
@@ -253,7 +253,7 @@ When setting up GBP, Google may ask for any of these. Have them ready:
 | Office address | 59 Main Street, Holmdel, NJ 07733 |
 | Cell | 201-554-7166 |
 | Office | 732-444-7575 |
-| Email | mirthacarolina@christiesrealestatenj.com |
+| Email | mirthacarolinarealtor@gmail.com |
 | Website | https://mirthacarolina.com |
 | Languages | English, Spanish |
 
