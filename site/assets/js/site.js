@@ -571,6 +571,19 @@
           if (!r.ok) return fail();
           form.reset();
           status.textContent = es ? 'Gracias. Mirtha Carolina se pondrá en contacto contigo.' : 'Thank you. Mirtha Carolina will be in touch.';
+          var report = form.getAttribute('data-report');
+          if (report) {
+            status.textContent = es ? 'Gracias. Su informe está listo: ' : 'Thank you. Your report is ready: ';
+            (es ? ['es', 'en'] : ['en', 'es']).forEach(function (l, i) {
+              var a = document.createElement('a');
+              a.href = report + l + '.pdf';
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.textContent = l === 'es' ? 'Español (PDF)' : 'English (PDF)';
+              if (i) status.appendChild(document.createTextNode(' · '));
+              status.appendChild(a);
+            });
+          }
         }).catch(fail).finally(function () { btn.disabled = false; });
       });
     });
