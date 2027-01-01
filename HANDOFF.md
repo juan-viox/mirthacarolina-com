@@ -181,7 +181,7 @@ Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacar
 
 ## 11. Gotchas log (lessons already paid for)
 
-- **The Lofts** (`30-melrose`) was removed on 2027-01-01 at Juan's request. Its old link redirects to `/listings` (vercel.json); the images are still in the repo, and the page is in git history.
+- **The Lofts** (`30-melrose`) was removed on 2027-01-01 at Juan's request. Its old link redirects to `/listings` (vercel.json); the page and its images are in git history. Every other mention was removed the same day, including "Atlantic-front lofts" (now "Atlantic-front residences"). The case study's page and listing counts still describe the original build.
 - **Logos:** don't swap in "official" logos from Wikimedia. The ones found there were the wrong variants (Equal Housing **Lender**, the NAR association mark). Use the PNGs Juan supplied.
 - **Editorial captions** clip unless they sit inside `.ed-img-mask`, and the overflow must stay on the mask, not on the frame.
 - **Burger menu stopped opening on mobile:** the handler stacked up across repeated `initNav` calls. The fix is the idempotency flag. Keep every new init idempotent.

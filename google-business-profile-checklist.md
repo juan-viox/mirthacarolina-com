@@ -144,7 +144,6 @@ Use these from the website (paths inside `/site/assets/images/`):
 - All 4 `atlantic-club-*.jpg`
 - 3-4 `seashore-*.jpg` (rooftop ocean view first)
 - `willow-1.jpg`, `willow-5.jpg` (interior)
-- `melrose-1.jpg`
 - `atlantic-aberdeen-1.jpg`
 
 **Team / brand**:
