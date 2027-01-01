@@ -1689,6 +1689,11 @@ h1, h2, h3, h4, h5, .display, .numeral {
   letter-spacing: 0.01em;
   word-break: break-word;
 }
+/* Phones and tablets: email on one line */
+@media (max-width: 900px) {
+  .inquire-contacts .item .email { white-space: nowrap; font-size: min(18px, 4.8vw); }
+  .inquire-contacts .email br { display: none; }
+}
 .inquire-contacts .item a { transition: color 0.35s; }
 .inquire-contacts .item a:hover { color: var(--champagne); }
 
