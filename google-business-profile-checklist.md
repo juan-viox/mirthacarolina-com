@@ -10,7 +10,7 @@ Estimated time: **30–45 minutes** for setup, then **5–10 minutes/week** for 
 Before opening Google Business Profile, decide three things:
 
 ### 1.1 Which Google account?
-Use a **personal Google account** Mirtha controls long-term — NOT the brokerage's shared account, NOT a colleague's. Whatever account claims the listing controls it forever. Recommended: a personal Gmail (or her mirthacarolinarealtor@gmail.com if it's a real Google Workspace account she controls). If she's never logged into a Google account before, create one first at accounts.google.com.
+Use a **personal Google account** Mirtha controls long-term — NOT the brokerage's shared account, NOT a colleague's. Whatever account claims the listing controls it forever. Recommended: her mirthacarolinarealtor@gmail.com account.
 
 ### 1.2 Business name (exact)
 **Use:** `Mirtha Carolina Solorzano · Christie's International Real Estate`
