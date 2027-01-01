@@ -60,7 +60,7 @@
     var nav = document.getElementById('nav');
     if (nav) {
       var updateNav = function () {
-        if (window.scrollY > 80) nav.classList.add('scrolled');
+        if (window.scrollY > 10) nav.classList.add('scrolled');
         else nav.classList.remove('scrolled');
       };
       updateNav();
@@ -382,17 +382,6 @@
   }
 
   // ---------------------------------------------------------------------------
-  // LISTING PARAM — auto-populate ?listing=... into hidden field on contact page
-  // ---------------------------------------------------------------------------
-  function initListingParam() {
-    var params = new URLSearchParams(window.location.search);
-    var listing = params.get('listing');
-    if (!listing) return;
-    var field = document.getElementById('f-listing');
-    if (field) field.value = listing;
-  }
-
-  // ---------------------------------------------------------------------------
   // BOOT
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
@@ -466,6 +455,12 @@
       statusEl.style.opacity = msg ? '1' : '0';
     }
 
+    // The listing field stays blank; the page they came from goes in the message instead
+    function cameFrom() {
+      var from = new URLSearchParams(window.location.search).get('listing');
+      return from ? '\n\nCame from: ' + from.slice(0, 80) : '';
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -480,7 +475,7 @@
         phone:        (fd.get('phone')        || '').toString().trim(),
         neighborhood: (fd.get('neighborhood') || '').toString().trim(),
         listing:      (fd.get('listing')      || '').toString().trim(),
-        message:      (fd.get('message')      || '').toString().trim(),
+        message:      (fd.get('message')      || '').toString().trim() + cameFrom(),
         locale:       (typeof window.MC_getLocale === 'function' ? window.MC_getLocale() : 'en'),
       };
 
@@ -736,7 +731,6 @@
     initMagneticCTA();
     initMarqueeVelocity();
     initHashScroll();
-    initListingParam();
     initEditorialParallax();
     initInquireForm();
     initQuickLeads();
