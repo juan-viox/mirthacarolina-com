@@ -30,6 +30,16 @@
       "source": "/listings/522-amboy{/}?",
       "destination": "/listings",
       "permanent": false
+    },
+    {
+      "source": "/listings/seashore{/}?",
+      "destination": "/listings",
+      "permanent": false
+    },
+    {
+      "source": "/listings/long-branch-rental{/}?",
+      "destination": "/listings",
+      "permanent": false
     }
   ]
 }
