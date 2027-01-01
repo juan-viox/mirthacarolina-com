@@ -1237,8 +1237,17 @@ h1, h2, h3, h4, h5, .display, .numeral {
   margin-top: 4px;
 }
 
+/* Five cards: the last row stretches so there's no empty slot */
+@media (min-width: 901px) {
+  .portfolio-grid { grid-template-columns: repeat(6, 1fr); }
+  .pf-card { grid-column: span 2; }
+  .pf-card:nth-child(n+4) { grid-column: span 3; aspect-ratio: 15/8; }
+}
 @media (max-width: 900px) {
   .portfolio-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .pf-card:nth-child(5) { grid-column: span 2; aspect-ratio: 5/2; }
 }
 @media (max-width: 560px) {
   .portfolio-grid { grid-template-columns: 1fr; }
