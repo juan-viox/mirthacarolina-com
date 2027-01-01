@@ -254,20 +254,10 @@ h1, h2, h3, h4, h5, .display, .numeral {
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.nav-mark .aff {
-  font-family: var(--ff-body);
-  font-weight: 500;
-  font-size: 8.5px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--champagne);
-  opacity: 0.82;
-}
 @media (max-width: 720px) {
   .nav-mc-mark { width: 88px; height: 88px; }
   .nav-mark { gap: 10px; }
   .nav-mark .wm { font-size: 14px; letter-spacing: 0.14em; }
-  .nav-mark .aff { font-size: 7.5px; }
 }
 .nav-links {
   display: flex;
@@ -3749,16 +3739,13 @@ svg.arrow { display: block; flex-shrink: 0; }
 /* Brokerage name right under Mirtha's name in the header */
 .nav-mark-text { gap: 7px; }
 .nav-mark .wm { white-space: nowrap; }
-.nav-mark .aff { font-size: 10.5px; letter-spacing: 0.08em; white-space: nowrap; opacity: 1; }
 @media (max-width: 600px) {
   .nav-mark-text { gap: 5px; }
   .nav-mark .wm { font-size: 13px; letter-spacing: 0.06em; }
-  .nav-mark .aff { font-size: 9px; letter-spacing: 0.02em; white-space: normal; line-height: 1.25; max-width: 15em; }
 }
 @media (max-width: 400px) {
   .nav-mc-mark { width: 60px; height: 60px; }
   .nav-mark .wm { font-size: 12px; letter-spacing: 0.02em; }
-  .nav-mark .aff { font-size: 8.5px; letter-spacing: 0; }
 }
 @media (max-width: 380px) { .nav-mc-mark { width: 50px; height: 50px; } }
 @media (max-width: 350px) {

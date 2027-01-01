@@ -21,11 +21,10 @@ window.MC_NAV = `
 
 <header class="nav" id="nav" role="banner">
   <div class="nav-shell">
-    <a class="nav-mark" href="/" aria-label="Mirtha Carolina — Christie's International Real Estate — Home">
+    <a class="nav-mark" href="/" aria-label="Mirtha Carolina — Home">
       <img class="nav-mc-mark" src="/assets/images/mc-mark-light.png" alt="" width="600" height="600" decoding="async" />
       <span class="nav-mark-text">
         <span class="wm">MIRTHA CAROLINA</span>
-        <span class="aff">Christie's International Real Estate</span>
       </span>
     </a>
 
