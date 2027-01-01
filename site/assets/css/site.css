@@ -1851,6 +1851,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 @media (max-width: 768px) {
   .tcm-lockup { max-width: 100%; }
+  .tcm-caption { font-size: 4.75px; }   /* half of 9.5px on phones, on request */
 }
 .footer-contact .item { margin-bottom: 14px; }
 .footer-contact .item .label {
