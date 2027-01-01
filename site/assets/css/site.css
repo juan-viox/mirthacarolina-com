@@ -1842,7 +1842,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 .tcm-lockup:hover .tcm-logo-img { opacity: 1; }
 .tcm-caption {
   font-family: var(--ff-body);
-  font-size: 9.5px;
+  font-size: 4.75px;       /* half the Christie's caption, on request */
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--champagne-dk);
