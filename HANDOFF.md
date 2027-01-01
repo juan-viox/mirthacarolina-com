@@ -14,7 +14,8 @@ Everything an incoming agent or developer needs to take over Mirtha Carolina's r
 | Owner / operator | Juan Alvarado, VioX AI (builds and maintains the site for the client) |
 | Live site | https://mirthacarolina.com |
 | Site repo | https://github.com/juan-viox/mirthacarolina-com (branch `main`) |
-| Vercel project (site) | `carolina-realtor-monmouth`, team `vio-x-bergsify` (`prj_NahlJAJc2lOpPziGdfDv7fpY5kpb`) |
+| Vercel project (site) | `mirthacarolina`, team `vio-x-bergsify` (`prj_N6MjhR5rFefjABsBbSUHfgETXs8B`). This is the one that serves mirthacarolina.com and www |
+| Duplicate Vercel project | `carolina-realtor-monmouth` (`prj_NahlJAJc2lOpPziGdfDv7fpY5kpb`) also builds this repo on every push, but only serves `carolina-realtor-monmouth.vercel.app`. **Don't configure the live site there.** See §10 |
 | CRM | https://crm.mirthacarolina.com, Vercel project `mirtha-crm` (`prj_vgCBkdLLenig2ZnVbdPgiUtlzV0I`) |
 | Local working copy | `~/Projects/mirthacarolina-com` (code lives in `~/Projects`, not OneDrive, since the OneDrive failure of 2026-12-03) |
 | CRM repo (private) | https://github.com/juan-viox/mirtha-crm, local copy `~/Projects/mirtha-crm`. **CRM-specific handoff:** [mirtha-crm/HANDOFF.md](https://github.com/juan-viox/mirtha-crm/blob/main/HANDOFF.md) |
@@ -41,7 +42,7 @@ Everything an incoming agent or developer needs to take over Mirtha Carolina's r
 - **Pure static HTML (SSG)**: no framework and no build step. `vercel.json` sets `outputDirectory: "site"`, `cleanUrls: true`, `trailingSlash: false`.
 - **Serverless functions** live in the root `api/` folder (Node, Vercel functions). They are not in `site/`.
 - **Deploy:** push to `main` and Vercel deploys automatically in about 30 s.
-- **If the domain shows a stale build** (this has happened once), run `vercel alias set <latest-deployment-url> mirthacarolina.com`.
+- **If the domain shows a stale build** (this has happened once), run `vercel alias set <latest-deployment-url> mirthacarolina.com`. Use a deployment from the `mirthacarolina` project, not from the duplicate (§1).
 - Vercel SSO deployment protection is **off** for this project (it caused 401s), so leave it off.
 - GSAP 3.12.5 provides the scroll engine. Fonts are Fraunces, Inter and Cormorant Garamond from Google Fonts.
 
@@ -134,7 +135,10 @@ ElevenLabs agent tool submit_inquiry ──POST https://mirthacarolina.com/api/v
 Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacarolina.com/portal
 ```
 
-- **Site env vars (Vercel, carolina-realtor-monmouth):** `CRM_URL` (= `https://crm.mirthacarolina.com`) and `SITE_API_KEY`. Set them through the Vercel REST API or dashboard. **Don't pipe them through `echo | vercel env add`**, because that once saved literal quotes and `\n` into the values.
+- **Site env vars (Vercel project `mirthacarolina`, Production):** `CRM_URL` (= `https://crm.mirthacarolina.com`) and `SITE_API_KEY` (same value as in the `mirtha-crm` project). Redeploy after changing them. Set them through the Vercel REST API or dashboard. **Don't pipe them through `echo | vercel env add`**, because that once saved literal quotes and `\n` into the values.
+- **Check that lead capture is configured:** `curl -H 'content-type: application/json' -d '{}' https://mirthacarolina.com/api/lead` creates nothing. A 400 means both variables are set; a 503 means one is missing.
+- **Last tested 2027-01-01 on the live domain:** the contact form (in a browser) and `/api/voice-call` (direct request) both reached the CRM, and the test records were deleted. A real voice conversation has not been tested.
+- **No alerts:** the CRM saves new leads but doesn't email or text Mirtha about them.
 - `api/lead.js` splits the name into firstName/lastName and folds neighborhood, listing, message and locale into the description. The CRM then creates a contact and a deal in the **Inquiry** stage.
 - `api/voice-call.js` requires a phone number and adds the intent and summary to the transcript.
 - **CRM app:** a clone of https://github.com/juan-viox/viox-crm (Next.js 15.5 + Supabase, multi-tenant schema with `organizations` / `cinematic_sites`). The branding and real-estate pipeline stages are set in `src/crm.config.ts`. The ingest routes require `x-api-key == SITE_API_KEY`. The schema and seed were applied from `MIGRATION-RUN-THIS.sql`.
@@ -170,6 +174,8 @@ Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacar
 1. Blotato: get Mirtha's own Blotato key, set `BLOTATO_API_KEY` in Vercel (Production + Preview), then merge `feat/blotato-social`.
 2. Optional: the EN/ES pills feel slightly crowded on the closed mobile nav bar.
 3. Search Console sitemap submission and the Google Business Profile.
+4. Retire the duplicate Vercel project `carolina-realtor-monmouth`, after confirming that nothing uses its `.vercel.app` address.
+5. Alert Mirtha when a new lead arrives (email alerts need a Resend key in the CRM).
 
 ---
 
@@ -179,5 +185,6 @@ Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacar
 - **Logos:** don't swap in "official" logos from Wikimedia. The ones found there were the wrong variants (Equal Housing **Lender**, the NAR association mark). Use the PNGs Juan supplied.
 - **Editorial captions** clip unless they sit inside `.ed-img-mask`, and the overflow must stay on the mask, not on the frame.
 - **Burger menu stopped opening on mobile:** the handler stacked up across repeated `initNav` calls. The fix is the idempotency flag. Keep every new init idempotent.
+- **Forms and voice leads returned 503 (fixed 2027-01-01):** `CRM_URL` and `SITE_API_KEY` were set only on the duplicate Vercel project, so the live domain couldn't reach the CRM. Always test lead capture on mirthacarolina.com itself, not on a `.vercel.app` address.
 - **Stale alias:** if the live site doesn't match the latest deploy, re-alias it (§3).
 - `git status` may show a modified mode (644→755) on every file. That came from OneDrive changing permissions (only in old OneDrive copies) and has no content change. Don't commit it (`git config core.fileMode false` silences it).
