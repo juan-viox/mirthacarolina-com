@@ -488,7 +488,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
    HERO — SCROLL-DRIVEN CANVAS
    ========================================================================== */
 .hero {
-  height: 150vh;
+  height: 100vh;
   background: var(--navy-deep);
   position: relative;
 }
@@ -508,7 +508,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   object-fit: cover;
 }
 .hero-fallback {
-  background-image: url('/assets/images/hero-fallback.jpg'), linear-gradient(180deg, #0B1F3A 0%, #162B4A 55%, #30466E 100%);
+  background-image: url('/assets/frames/frame_0120.jpg'), linear-gradient(180deg, #0B1F3A 0%, #162B4A 55%, #30466E 100%);
   background-size: cover;
   background-position: center;
   z-index: 0;
@@ -652,7 +652,6 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 
 @media (max-width: 768px) {
-  .hero { height: 135vh; }
   .hero-meta { display: none; }
   .hero-scroll-cue { right: 16px; }
   .hero-headline { font-size: clamp(40px, 10vw, 60px); }
