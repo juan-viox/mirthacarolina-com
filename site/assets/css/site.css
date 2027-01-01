@@ -3782,9 +3782,6 @@ svg.arrow { display: block; flex-shrink: 0; }
 
 .hs-bar input:focus-visible { outline: 2px solid var(--champagne-dk); outline-offset: 2px; }
 
-/* LISTINGS — buttons under the live feed */
-.listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
-
 /* Brokerage name right under Mirtha's name in the header */
 .nav-mark-text { gap: 7px; }
 .nav-mark .wm { white-space: nowrap; }
@@ -3803,6 +3800,20 @@ svg.arrow { display: block; flex-shrink: 0; }
 @media (max-width: 350px) {
   .nav-mark-text { max-width: 84px; }
   .nav-mark .wm { white-space: normal; }
+}
+
+/* LISTINGS — buttons under the live feed */
+.listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
+
+/* Carolina's contact above every home list, so buyers reach her first */
+.ask-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin: 0 0 20px; padding: 20px 24px; border: 1px solid var(--champagne, #C4A962); }
+.ask-bar p { flex: 1 1 320px; max-width: 46ch; font-family: var(--ff-body); font-size: 17px; line-height: 1.5; color: var(--navy-deep); }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 720px) {
+  .ask-bar { padding: 18px 16px; }
+  .ask-bar p { flex-basis: 100%; }
+  .ask-actions, .ask-actions .cta { width: 100%; }
+  .ask-actions .cta { justify-content: center; padding-left: 12px; padding-right: 12px; letter-spacing: 0.1em; }
 }
 
 /* Home search results: tall enough to show several homes at once */
