@@ -3760,3 +3760,6 @@ svg.arrow { display: block; flex-shrink: 0; }
   .hs-towns { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(var(--gutter) * -1); padding-bottom: 6px; }
   .hs-town { flex: none; }
 }
+
+/* LISTINGS — buttons under the live feed */
+.listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
