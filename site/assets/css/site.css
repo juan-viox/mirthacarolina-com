@@ -385,7 +385,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 .nav-overlay .overlay-lang {
   position: absolute;
   top: 28px;
-  right: 28px;
+  left: 28px;
   display: flex;
   gap: 12px;
 }
@@ -407,6 +407,25 @@ h1, h2, h3, h4, h5, .display, .numeral {
   color: var(--navy-deep);
   border-color: var(--champagne);
 }
+/* The overlay covers the menu button, so it carries its own close button. */
+.nav-overlay .overlay-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.nav-overlay .overlay-close span {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 28px;
+  height: 1px;
+  background: var(--ivory-cream);
+  transform: rotate(45deg);
+}
+.nav-overlay .overlay-close span + span { transform: rotate(-45deg); }
 .nav-overlay.open { transform: translateY(0); }
 .nav-overlay ul {
   list-style: none;
@@ -423,18 +442,62 @@ h1, h2, h3, h4, h5, .display, .numeral {
   font-variation-settings: "opsz" 96;
 }
 .nav-overlay a em { color: var(--champagne); font-style: italic; }
+/* Short screens: keep the links clear of the EN/ES and close buttons. */
+@media (max-height: 760px) {
+  .nav-overlay ul { gap: 18px; }
+  .nav-overlay a { font-size: 30px; }
+}
+@media (max-height: 600px) {
+  .nav-overlay ul { gap: 10px; }
+  .nav-overlay a { font-size: 26px; }
+}
+@media (max-height: 480px) {
+  .nav-overlay ul { gap: 4px; }
+  .nav-overlay a { font-size: 22px; }
+}
+
+/* Full menu row. Tightened so the longer Spanish labels still fit at 1280. */
+@media (min-width: 1280px) {
+  .nav-shell { max-width: 1300px; padding: 0 32px; gap: 24px; }
+  .nav-links { gap: 18px; }
+  .nav-links a { letter-spacing: 0.12em; white-space: nowrap; }
+}
+/* Below 1280 the row does not fit, so the menu button takes over. */
+@media (max-width: 1279px) {
+  .nav-shell > nav { display: none; }
+  .nav-right { gap: 16px; }
+  .nav-burger { display: flex; flex-shrink: 0; }
+}
+/* Phones: EN/ES lives in the menu, and the lockup shrinks to leave room
+   for the menu button. */
+@media (max-width: 600px) {
+  .nav .lang-toggle { display: none; }
+  .nav-shell { gap: 10px; }
+}
+@media (max-width: 480px) {
+  .nav-mark { gap: 8px; }
+  .nav-christies-mark { width: 92px; }
+  .nav-mc-mark { width: 72px; height: 72px; }
+  .nav-mark .wm { font-size: 12.5px; }
+}
+@media (max-width: 350px) {
+  .nav-christies-mark { width: 80px; }
+  .nav-mc-mark { width: 56px; height: 56px; }
+  .nav-mark .wm { font-size: 11px; }
+}
 
 @media (max-width: 900px) {
-  .nav-links { display: none; }
-  .nav-right { gap: 16px; }
-  .nav-burger { display: flex; }
   /* Push the overlay's EN/ES pills down on mobile so they clear the
      iPhone notch / dynamic island and don't feel cramped against the top
      edge. `env(safe-area-inset-top)` gives extra room on devices that
      report a notch; non-notch devices fall back to the 56px floor. */
   .nav-overlay .overlay-lang {
     top: max(56px, calc(env(safe-area-inset-top, 0px) + 32px));
-    right: 24px;
+    left: 24px;
+  }
+  .nav-overlay .overlay-close {
+    top: max(50px, calc(env(safe-area-inset-top, 0px) + 26px));
+    right: 16px;
   }
 }
 
@@ -3564,3 +3627,39 @@ aside.idx-config strong { color: var(--navy-ink); letter-spacing: 0.12em; text-t
 .neighborhood-featured-listings .teaser-card:hover .teaser-content .more { color: var(--champagne); }
 @media (max-width: 1100px) { .neighborhood-featured-listings .teaser-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { .neighborhood-featured-listings .teaser-grid { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   ALIGNMENT FIXES
+   ========================================================================== */
+/* The icon's artwork sits on its own midline; drop the inherited inline gap. */
+svg.arrow { display: block; flex-shrink: 0; }
+.teaser-card .more { align-items: center; }
+
+/* The logo file has its own ivory background. Blend it into the footer. */
+.footer-mc-lockup img { filter: brightness(1.15); mix-blend-mode: multiply; }
+
+/* Footer EN/ES matches the header pill. */
+.footer-lang {
+  gap: 0;
+  padding: 3px;
+  border: 1px solid rgba(196, 169, 98, 0.5);
+  border-radius: 999px;
+}
+.footer-lang button { border: 0; padding: 6px 14px; line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .featured-head .meta { text-align: left; max-width: 34ch; }
+  /* Trim the blank space in the logo file so the name lines up with the text. */
+  .footer-mc-lockup { margin: -64px 0 -56px -48px; }
+}
+@media (max-width: 720px) {
+  .trust-logos { flex-direction: column; gap: 22px; }
+}
+@media (max-width: 600px) {
+  .page-hero-nav a { padding-right: 10px; margin-right: 10px; letter-spacing: 0.14em; }
+}
+/* The report card kept two columns on phones because its text set the width. */
+@media (max-width: 900px) {
+  .insights-card { grid-template-columns: minmax(0, 1fr); }
+  .insights-card > * { min-width: 0; }
+}

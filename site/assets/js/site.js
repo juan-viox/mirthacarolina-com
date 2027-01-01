@@ -75,6 +75,13 @@
     // broken on mobile after the first navigation).
     if (burger && overlay && !burger.dataset.mcBurgerBound) {
       burger.dataset.mcBurgerBound = '1';
+      var closeMenu = function () {
+        overlay.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        burger.focus();
+      };
       burger.addEventListener('click', function () {
         var isOpen = overlay.classList.toggle('open');
         burger.classList.toggle('open', isOpen);
@@ -82,14 +89,11 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
       });
       overlay.addEventListener('click', function (e) {
-        // Close on link click; ignore lang-toggle button clicks
-        var t = e.target.closest('a');
-        if (t) {
-          overlay.classList.remove('open');
-          burger.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        }
+        // Close on link or close-button click; ignore lang-toggle button clicks
+        if (e.target.closest('a, .overlay-close')) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeMenu();
       });
     }
 
