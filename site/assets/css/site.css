@@ -663,6 +663,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   .hero-content { padding-bottom: 9vh; }
   .hero-license { margin-top: 20px; }
 }
+@media (min-width: 1000px) and (max-height: 880px) { .hero .hero-meta { display: none; } }
 @media (max-width: 540px) {
   .hero-license { margin-top: 22px; gap: 10px; }
   .hero-license .divider { width: 18px; }
