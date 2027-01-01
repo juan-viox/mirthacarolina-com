@@ -115,7 +115,7 @@ case-study.*, proposal.html, competitive-report.html, *.json   Sales and researc
 
 `/listings` also shows the live Flexmls feed of Mirtha's Christie's office. The old `114-wellington`, `522-amboy`, `537-s-atlantic` and `55-lower-main` pages were removed (closed in the MLS or not found) and redirect to `/listings`.
 
-The `seashore` and `long-branch-rental` (Willow) pages were also removed and redirect to `/listings`; their image files stay because the case-study page shows them.
+The `seashore` and `long-branch-rental` (Willow) pages were also removed and redirect to `/listings`.
 
 `/home-search` turns the search box and filters into a Flexmls `_filter` URL (`initHomeSearch()` in `site.js`) and shows it in an iframe. The home page box sends visitors there with `?where=`.
 

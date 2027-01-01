@@ -83,7 +83,7 @@ If video is offered, do it immediately — fastest path. Have ready:
 ### 4.1 Description (paste exactly — uses keywords without stuffing)
 
 **English (this goes in the main description field, max 750 chars):**
-> Bilingual luxury real estate concierge serving Monmouth County, NJ — Holmdel, Red Bank, Rumson, Long Branch, Pier Village, Colts Neck, Middletown, Fair Haven, Little Silver, and Atlantic Highlands. Mirtha Carolina Solorzano is a Realtor-Associate with Christie's International Real Estate Group and the Teresa Minnick Group, offering full-service representation in English and Spanish. With a background in international diplomacy, education, and marketing, Mirtha brings global perspective and editorial-grade marketing to every listing. Featured properties include The Atlantic Club Residences, The Seashore at Long Branch, and luxury homes across the Navesink waterfront. Private showings by appointment. Visit mirthacarolina.com.
+> Bilingual luxury real estate concierge serving Monmouth County, NJ — Holmdel, Red Bank, Rumson, Long Branch, Pier Village, Colts Neck, Middletown, Fair Haven, Little Silver, and Atlantic Highlands. Mirtha Carolina Solorzano is a Realtor-Associate with Christie's International Real Estate Group and the Teresa Minnick Group, offering full-service representation in English and Spanish. With a background in international diplomacy, education, and marketing, Mirtha brings global perspective and editorial-grade marketing to every listing. Featured properties include The Atlantic Club Residences and luxury homes across the Navesink waterfront. Private showings by appointment. Visit mirthacarolina.com.
 
 ### 4.2 Service area (set explicitly)
 - Holmdel, NJ · Red Bank, NJ · Rumson, NJ · Long Branch, NJ · Colts Neck, NJ · Middletown, NJ · Fair Haven, NJ · Little Silver, NJ · Atlantic Highlands, NJ · Aberdeen, NJ · Matawan, NJ · Keyport, NJ
@@ -142,8 +142,6 @@ Use these from the website (paths inside `/site/assets/images/`):
 
 **Listing photos** (upload 8–12):
 - All 4 `atlantic-club-*.jpg`
-- 3-4 `seashore-*.jpg` (rooftop ocean view first)
-- `willow-1.jpg`, `willow-5.jpg` (interior)
 - `atlantic-aberdeen-1.jpg`
 
 **Team / brand**:

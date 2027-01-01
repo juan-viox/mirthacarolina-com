@@ -56,7 +56,7 @@ Target: **agency-level quality** (think Ryan Serhant, The Agency, Oren Alexander
 |---|---|---|
 | Landing | 1 | Scroll-scrubbed drone hero (121 video frames), 4-card featured listings teaser, bilingual bio teaser, Christie's + TCM affiliation lockup, Monmouth County map, newsletter signup |
 | About | 1 | Full editorial bio with real portrait, 3-chapter split-scroll story, 6-step process, client testimonial marquee, cross-links |
-| Listings | 1 index + 8 detail | Atlantic Club Residences (132-unit oceanfront build) · The Seashore at Long Branch (14 luxury townhomes) · The Willow at Long Branch (boutique rentals) · 114 Wellington (Matawan rental) · 55 Lower Main (Aberdeen residential) · 537 S Atlantic (Aberdeen luxury) · 522 Amboy (Keyport commercial) |
+| Listings | 1 index + 8 detail | Atlantic Club Residences (132-unit oceanfront build) · 114 Wellington (Matawan rental) · 55 Lower Main (Aberdeen residential) · 537 S Atlantic (Aberdeen luxury) · 522 Amboy (Keyport commercial) |
 | Portfolio | 1 index + 4 category | Live FlexMLS embeds per category: Rentals, Residential, Luxury Residential, Commercial |
 | Neighborhoods | 1 index + 22 detail | 22 Monmouth County submarkets, each with 3-paragraph editorial overview (bilingual), 4-stat grid, 8 lifestyle pillars, cross-linked to other neighborhoods and relevant listings |
 | Insights | 1 | Q2 2026 Monmouth luxury market report + article placeholders |
@@ -108,8 +108,6 @@ Target: **agency-level quality** (think Ryan Serhant, The Agency, Oren Alexander
 - **121** scroll-scrubbed hero frames (WaveSpeed Kling v3 Pro)
 - **1** real editorial portrait of Mirtha
 - **4** Atlantic Club renderings (from official site)
-- **7** The Seashore real photos (from official site)
-- **5** The Willow real photos (from official site)
 - **4** Aberdeen + Matawan + Keyport + Wellington listing photos (Gemini generated)
 - **22** neighborhood hero photos (Gemini generated, Architectural Digest editorial style)
 - **1** Open Graph social share card
