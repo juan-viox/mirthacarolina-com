@@ -33,6 +33,7 @@ window.MC_NAV = `
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="/listings/"      data-en="Listings"      data-es="Propiedades">Listings</a></li>
+        <li><a href="/home-search/"   data-en="Search"        data-es="Buscar">Search</a></li>
         <li><a href="/portfolio/"     data-en="Portfolio"     data-es="Portafolio">Portfolio</a></li>
         <li><a href="/neighborhoods/" data-en="Neighborhoods" data-es="Vecindarios">Neighborhoods</a></li>
         <li><a href="/about/"         data-en="About"         data-es="Sobre Mí">About</a></li>
@@ -61,6 +62,7 @@ window.MC_NAV = `
   </div>
   <ul>
     <li><a href="/listings/"      data-en="Listings"      data-es="Propiedades">Listings</a></li>
+    <li><a href="/home-search/"   data-en="Home Search"   data-es="Buscar Casa">Home Search</a></li>
     <li><a href="/portfolio/"     data-en="Portfolio"     data-es="Portafolio">Portfolio</a></li>
     <li><a href="/neighborhoods/" data-en="Neighborhoods" data-es="Vecindarios">Neighborhoods</a></li>
     <li><a href="/about/"         data-en="About"         data-es="Sobre Mí">About</a></li>
@@ -76,7 +78,7 @@ window.MC_FOOTER = `
     <div class="footer-grid">
       <div class="footer-col footer-mark">
         <a class="footer-mc-lockup" href="/" aria-label="Mirtha Carolina">
-          <img src="/assets/images/mc-logo.png" alt="Mirtha Carolina · Christie's International Real Estate" width="1024" height="1024" loading="lazy" decoding="async" />
+          <img src="/assets/images/mc-logo-transparent.png" alt="Mirtha Carolina · Christie's International Real Estate" width="840" height="840" loading="lazy" decoding="async" />
         </a>
         <span class="aff" data-en="MONMOUTH COUNTY, NJ" data-es="CONDADO DE MONMOUTH, NJ">MONMOUTH COUNTY, NJ</span>
         <p class="tag-line" data-en="Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline." data-es="Concierge de lujo bilingüe para el Navesink, Rumson, Holmdel y el litoral Atlántico.">
@@ -100,6 +102,7 @@ window.MC_FOOTER = `
         <h5 data-en="NAVIGATE" data-es="NAVEGAR">NAVIGATE</h5>
         <ul>
           <li><a href="/listings/"      data-en="Listings"      data-es="Propiedades">Listings</a></li>
+          <li><a href="/home-search/"   data-en="Home Search"   data-es="Buscar Casa">Home Search</a></li>
           <li><a href="/portfolio/"     data-en="Portfolio"     data-es="Portafolio">Portfolio</a></li>
           <li><a href="/neighborhoods/" data-en="Neighborhoods" data-es="Vecindarios">Neighborhoods</a></li>
           <li><a href="/about/"         data-en="About"         data-es="Sobre Mí">About</a></li>

@@ -10,5 +10,5 @@ window.MC_IDX = {
   // Agent MLS ID — used to scope the feed to Mirtha's listings
   agentMlsId: '',
   // Public FlexMLS share fallback (used when no key is present)
-  fallbackShareUrl: 'https://my.flexmls.com/MirthaSolorzano/search/shared_links/DnNcF/listings'
+  fallbackShareUrl: 'https://my.flexmls.com/MirthaSolorzano/search/office_listing_categories/Active/listings'
 };

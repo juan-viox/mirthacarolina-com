@@ -97,16 +97,14 @@
       });
     }
 
-    // Current-page highlight
-    var path = window.location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '/');
-    if (path === '') path = '/';
+    // Current-page highlight. Live URLs have no trailing slash; the links do.
+    var norm = function (p) { return p.replace(/index\.html$/, '').replace(/\/*$/, '/'); };
+    var path = norm(window.location.pathname);
     document.querySelectorAll('.nav-links a, .nav-overlay a').forEach(function (a) {
       var href = a.getAttribute('href') || '';
       if (!href || href.charAt(0) === '#') return;
-      // Normalize href path
-      var hrefPath = href.replace(/index\.html$/, '').replace(/\/+$/, '/');
-      if (hrefPath === path) a.classList.add('active');
-      else if (hrefPath !== '/' && path.indexOf(hrefPath) === 0) a.classList.add('active');
+      var hrefPath = norm(href);
+      a.classList.toggle('active', hrefPath === path || (hrefPath !== '/' && path.indexOf(hrefPath) === 0));
     });
 
     // Smooth scroll (focus fix) for same-page hash links
@@ -519,6 +517,50 @@
     });
   }
 
+  /* Home search: builds a filtered link to Mirtha's own FlexMLS search page. */
+  function initHomeSearch() {
+    var form = document.getElementById('mcHomeSearch');
+    if (!form || form.dataset.mcBound) return;
+    form.dataset.mcBound = '1';
+    var BASE = 'https://my.flexmls.com/MirthaSolorzano/search/idx_links/default/listings';
+    var frame = document.getElementById('hsFrame');
+    var open = document.getElementById('hsOpen');
+    var status = form.querySelector('.hs-status');
+    var towns = document.querySelectorAll('.hs-town');
+
+    function search() {
+      var es = typeof window.MC_getLocale === 'function' && window.MC_getLocale() === 'es';
+      var where = form.where.value.replace(/,?\s*(nj|new jersey)\.?(?=\s|$)/i, '').trim();
+      var zip = where.match(/\b\d{5}\b/);
+      var max = parseInt(form.max.value.replace(/[^\d]/g, ''), 10);
+      var f = ["MlsStatus Eq 'Active'", "PropertyType Eq '" + form.type.value + "'"];
+      if (/\d/.test(where) && !zip) {
+        status.textContent = es ? 'Escribe una ciudad o un ZIP de 5 dígitos.' : 'Enter a town or a 5-digit ZIP.';
+        form.where.focus();
+        return;
+      }
+      status.textContent = '';
+      if (zip) f.push("PostalCode Eq '" + zip[0] + "'");
+      else if (where) {
+        where = where.toLowerCase().replace(/[^a-z .-]/g, '').replace(/(^|[ -])[a-z]/g, function (c) { return c.toUpperCase(); });
+        f.push("City Eq '" + where + "'");
+      } else f.push("CountyOrParish Eq 'Monmouth'");
+      if (max > 0) f.push('ListPrice Le ' + max + '.00');
+      if (form.beds.value) f.push('BedsTotal Ge ' + form.beds.value);
+      var url = BASE + '?_filter=' + encodeURIComponent(f.join(' And ')).replace(/'/g, '%27');
+      // replace() keeps the Back button on this site, not inside the results box
+      frame.removeAttribute('loading');
+      try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; }
+      open.href = url;
+      towns.forEach(function (b) { b.setAttribute('aria-pressed', String(!zip && b.dataset.town === where)); });
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); search(); });
+    towns.forEach(function (b) {
+      b.addEventListener('click', function () { form.where.value = b.dataset.town; search(); });
+    });
+  }
+
   function boot() {
     initLocale();
     initNav();
@@ -533,6 +575,7 @@
     initListingParam();
     initEditorialParallax();
     initInquireForm();
+    initHomeSearch();
   }
 
   if (document.readyState === 'loading') {
