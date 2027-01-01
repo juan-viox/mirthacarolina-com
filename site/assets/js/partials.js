@@ -81,7 +81,7 @@ window.MC_FOOTER = `
         <p class="tag-line" data-en="Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline." data-es="Concierge de lujo bilingüe para el Navesink, Rumson, Holmdel y el litoral Atlántico.">
           Bilingual luxury concierge for the Navesink, Rumson, Holmdel, and the Atlantic shoreline.
         </p>
-        <a class="christies-lockup" href="https://www.christiesrealestategroup.com/" target="_blank" rel="noopener" aria-label="Christie's International Real Estate Group">
+        <a class="christies-lockup" href="https://www.christiesrealestate.com/" target="_blank" rel="noopener" aria-label="Christie's International Real Estate Group">
           <img class="christies-logo-img" src="/assets/images/christies-international-logo.svg" alt="Christie's International Real Estate" width="178" height="36" loading="lazy" decoding="async" />
           <span class="christies-caption" data-en="Independently Owned and Operated" data-es="Operada de Forma Independiente">Independently Owned and Operated</span>
         </a>
