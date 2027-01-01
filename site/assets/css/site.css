@@ -652,7 +652,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
    ========================================================================== */
 .trust-bar {
   background: var(--ivory-cream);
-  padding: 56px 0;
+  padding: 24px 0;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
@@ -707,7 +707,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   flex-shrink: 0;
 }
 @media (max-width: 720px) {
-  .trust-bar { padding: 44px 0; }
+  .trust-bar { padding: 20px 0; }
   .trust-logos { gap: 24px; }
   .trust-divider {
     width: 56px;
