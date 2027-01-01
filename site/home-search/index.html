@@ -63,31 +63,55 @@
     <p class="sub" data-en="Search homes for sale and for rent across Monmouth County, live from the MLS." data-es="Busca casas en venta y en alquiler en todo el condado de Monmouth, en vivo desde el MLS.">Search homes for sale and for rent across Monmouth County, live from the MLS.</p>
 
     <form class="hs-form" id="mcHomeSearch" novalidate>
-      <div class="hs-field hs-where">
-        <label for="hs-where" data-en="TOWN OR ZIP" data-es="CIUDAD O ZIP">TOWN OR ZIP</label>
-        <input id="hs-where" name="where" type="text" list="hs-towns" autocomplete="off" />
+      <div class="hs-bar">
+        <label class="hs-sr" for="hs-where" data-en="Address, city, neighborhood or ZIP" data-es="Dirección, ciudad, vecindario o ZIP">Address, city, neighborhood or ZIP</label>
+        <input id="hs-where" name="where" type="text" list="hs-towns" autocomplete="off" enterkeyhint="search" data-ph-en="Address, city, neighborhood or ZIP" data-ph-es="Dirección, ciudad, vecindario o ZIP" placeholder="Address, city, neighborhood or ZIP" />
         <datalist id="hs-towns"><option value="Aberdeen"></option><option value="Asbury Park"></option><option value="Atlantic Highlands"></option><option value="Belmar"></option><option value="Colts Neck"></option><option value="Deal"></option><option value="Eatontown"></option><option value="Fair Haven"></option><option value="Freehold"></option><option value="Holmdel"></option><option value="Keyport"></option><option value="Little Silver"></option><option value="Long Branch"></option><option value="Manasquan"></option><option value="Matawan"></option><option value="Middletown"></option><option value="Monmouth Beach"></option><option value="Oakhurst"></option><option value="Oceanport"></option><option value="Red Bank"></option><option value="Rumson"></option><option value="Sea Bright"></option><option value="Spring Lake"></option><option value="Tinton Falls"></option><option value="Wall"></option></datalist>
+        <button type="submit" class="hs-go" data-en="SEARCH" data-es="BUSCAR">SEARCH</button>
       </div>
-      <div class="hs-field">
-        <label for="hs-type" data-en="I WANT TO" data-es="QUIERO">I WANT TO</label>
-        <select id="hs-type" name="type">
-          <option value="A" data-en="Buy" data-es="Comprar">Buy</option>
-          <option value="F" data-en="Rent" data-es="Alquilar">Rent</option>
-        </select>
+      <button type="button" class="hs-toggle" aria-expanded="false" aria-controls="hs-filters" data-en="FILTERS" data-es="FILTROS">FILTERS</button>
+      <div class="hs-filters" id="hs-filters">
+        <div class="hs-field">
+          <label for="hs-type" data-en="BUY OR RENT" data-es="COMPRA O RENTA">BUY OR RENT</label>
+          <select id="hs-type" name="type">
+            <option value="A" data-en="For sale" data-es="En venta">For sale</option><option value="F" data-en="For rent" data-es="En alquiler">For rent</option>
+          </select>
+        </div>
+        <div class="hs-field">
+          <label for="hs-min" data-en="MIN PRICE" data-es="PRECIO MÍN.">MIN PRICE</label>
+          <select id="hs-min" name="min">
+            <option value="" data-en="No min" data-es="Sin mínimo">No min</option>
+          </select>
+        </div>
+        <div class="hs-field">
+          <label for="hs-max" data-en="MAX PRICE" data-es="PRECIO MÁX.">MAX PRICE</label>
+          <select id="hs-max" name="max">
+            <option value="" data-en="No max" data-es="Sin máximo">No max</option>
+          </select>
+        </div>
+        <div class="hs-field">
+          <label for="hs-beds" data-en="BEDS" data-es="HABITACIONES">BEDS</label>
+          <select id="hs-beds" name="beds">
+            <option value="" data-en="Any" data-es="Todas">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+          </select>
+        </div>
+        <div class="hs-field">
+          <label for="hs-baths" data-en="BATHS" data-es="BAÑOS">BATHS</label>
+          <select id="hs-baths" name="baths">
+            <option value="" data-en="Any" data-es="Todos">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+          </select>
+        </div>
+        <div class="hs-field">
+          <label for="hs-kind" data-en="PROPERTY TYPE" data-es="TIPO">PROPERTY TYPE</label>
+          <select id="hs-kind" name="kind">
+            <option value="" data-en="All types" data-es="Todos">All types</option><option value="single" data-en="Single family" data-es="Casa unifamiliar">Single family</option><option value="condo" data-en="Condo" data-es="Condominio">Condo</option><option value="adult" data-en="55+ community" data-es="Comunidad 55+">55+ community</option><option value="multi" data-en="Multi-family" data-es="Multifamiliar">Multi-family</option><option value="land" data-en="Land" data-es="Terreno">Land</option>
+          </select>
+        </div>
       </div>
-      <div class="hs-field">
-        <label for="hs-max" data-en="MAX PRICE" data-es="PRECIO MÁX.">MAX PRICE</label>
-        <input id="hs-max" name="max" type="text" inputmode="numeric" autocomplete="off" />
+      <div class="hs-actions">
+        <p class="hs-status" role="status"></p>
+        <button type="button" class="hs-reset" data-en="Clear all" data-es="Borrar todo">Clear all</button>
       </div>
-      <div class="hs-field">
-        <label for="hs-beds" data-en="BEDROOMS" data-es="HABITACIONES">BEDROOMS</label>
-        <select id="hs-beds" name="beds">
-          <option value="" data-en="Any" data-es="Todas">Any</option>
-          <option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
-        </select>
-      </div>
-      <button type="submit" class="hs-go" data-en="SEARCH HOMES" data-es="BUSCAR CASAS">SEARCH HOMES</button>
-      <p class="hs-status" role="status"></p>
     </form>
   </div>
 </section>
@@ -125,9 +149,10 @@
     <div class="idx-embed">
       <iframe id="hsFrame" src="https://my.flexmls.com/MirthaSolorzano/search/idx_links/default/listings?_filter=MlsStatus%20Eq%20%27Active%27%20And%20PropertyType%20Eq%20%27A%27%20And%20CountyOrParish%20Eq%20%27Monmouth%27" title="Home search results from the MLS" height="900" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
+    <p class="hs-note" data-en="Save This Search opens your results full screen on Mirtha's Flexmls page. Log in there to save homes and searches." data-es="Guardar Búsqueda abre tus resultados en pantalla completa en la página de Flexmls de Mirtha. Inicia sesión allí para guardar casas y búsquedas.">Save This Search opens your results full screen on Mirtha's Flexmls page. Log in there to save homes and searches.</p>
     <div class="listing-cta-row">
       <a href="https://my.flexmls.com/MirthaSolorzano/search/idx_links/default/listings?_filter=MlsStatus%20Eq%20%27Active%27%20And%20PropertyType%20Eq%20%27A%27%20And%20CountyOrParish%20Eq%20%27Monmouth%27" id="hsOpen" target="_blank" rel="noopener" class="cta dark">
-        <span data-en="OPEN FULL SCREEN" data-es="ABRIR EN PANTALLA COMPLETA">OPEN FULL SCREEN</span>
+        <span data-en="SAVE THIS SEARCH" data-es="GUARDAR BÚSQUEDA">SAVE THIS SEARCH</span>
         <svg class="arrow" width="18" height="10" aria-hidden="true"><use href="#arrow-right"/></svg>
       </a>
       <a href="https://www.christiesrealestate.com/real-estate-agents/mirtha-solorzano/39992/" target="_blank" rel="noopener" class="ext-link">
