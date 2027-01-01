@@ -632,6 +632,15 @@ h1, h2, h3, h4, h5, .display, .numeral {
   color: var(--ivory-cream);
   font-weight: 500;
 }
+/* Short laptop screens: shrink the home page headline so it stays below the menu */
+@media (min-width: 1000px) and (max-height: 940px) {
+  .hero-headline { font-size: min(8.5vw, 11.4vh, 120px); margin-bottom: 24px; }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-subline { margin-bottom: 30px; }
+  .hero-content { padding-bottom: 9vh; }
+  .hero-license { margin-top: 20px; }
+}
+@media (min-width: 1000px) and (max-height: 880px) { .hero .hero-meta { display: none; } }
 @media (max-width: 540px) {
   .hero-license { margin-top: 22px; gap: 10px; }
   .hero-license .divider { width: 18px; }
@@ -725,10 +734,10 @@ h1, h2, h3, h4, h5, .display, .numeral {
   width: auto;
   max-width: 100%;
 }
-/* Christie's PNG is black-on-transparent — looks correct on the ivory bar as-is */
-.trust-logo.christies img {
-  /* slightly muted to sit alongside the inverted TCM mark */
-}
+/* New Jersey lockup: taller than the old mark, so size it by width to keep the lettering the same size */
+.trust-logo.christies { height: auto; }
+.trust-logo.christies img { width: clamp(228px, 29.6vw, 376px); height: auto; }
+@media (max-width: 720px) { .trust-logo.christies img { width: 208px; } }
 /* TCM PNG is white-on-transparent — invert so it renders dark on ivory */
 .trust-logo.tcm img {
   filter: invert(1);
@@ -1868,7 +1877,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
   justify-content: center;
   /* ivory-cream chip for high contrast against navy footer */
   background: var(--ivory-cream, #F5F1E8);
-  padding: 12px 18px;
+  padding: 10px 14px;
   box-sizing: border-box;
   border: 1px solid var(--champagne, #C4A962);
   transition: background 0.4s ease, border-color 0.4s ease;
@@ -1879,15 +1888,15 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 .compliance-badge {
   display: block;
-  height: 41px;            /* -10% from 45px */
+  height: 33px;            /* a step smaller, on request */
   width: auto;
   /* convert white source PNG → solid black for max contrast on ivory chip */
   filter: brightness(0);
   transition: filter 0.4s ease;
 }
 @media (max-width: 720px) {
-  .compliance-badge { height: 32px; }   /* -10% from 35px */
-  .compliance-chip { padding: 8px 12px; }
+  .compliance-badge { height: 26px; }
+  .compliance-chip { padding: 7px 10px; }
   .footer-compliance { gap: 10px; }
 }
 .footer-bottom {
@@ -2700,6 +2709,8 @@ h1, h2, h3, h4, h5, .display, .numeral {
 /* Rows of two or three cards fill the width instead of leaving a gap */
 .teaser-grid.cols-3 { grid-template-columns: repeat(3, 1fr) !important; }
 .teaser-grid.cols-2 { grid-template-columns: repeat(2, 1fr) !important; max-width: 820px; }
+.teaser-grid.cols-1 { grid-template-columns: 1fr !important; }
+@media (min-width: 821px) { .teaser-grid.cols-1 .teaser-card { aspect-ratio: 21 / 9; min-height: 0; } }
 @media (max-width: 820px) {
   .teaser-grid.cols-3, .teaser-grid.cols-2 { grid-template-columns: 1fr !important; }
 }
@@ -3769,37 +3780,10 @@ svg.arrow { display: block; flex-shrink: 0; }
   .hs-town { flex: none; }
 }
 
-/* Home page search box */
-.hero-search { display: flex; max-width: 640px; margin-bottom: 24px; }
-.hero-search input { flex: 1; min-width: 0; height: 56px; padding: 0 18px; font-family: var(--ff-body); font-size: 16px; color: var(--navy-deep); background: var(--ivory-cream); border: 0; border-radius: 0; }
-.hero-search input::placeholder { color: #5A6474; opacity: 1; }
-.hero-search .hs-go { height: 56px; }
-.hero-search input:focus-visible, .hs-bar input:focus-visible { outline: 2px solid var(--champagne-dk); outline-offset: 2px; }
-@media (max-width: 600px) {
-  .hero-search { margin-bottom: 18px; }
-  .hero-search input { height: 52px; padding: 0 14px; }
-  .hero-search .hs-go { height: 52px; padding: 0 16px; letter-spacing: 0.08em; }
-}
-
-@media (min-width: 1200px) {
-  .hero-actions { display: flex; align-items: center; gap: 20px; }
-  .hero-search { flex: 0 1 560px; margin-bottom: 0; }
-  .hero-actions .hero-ctas { flex: none; flex-wrap: nowrap; }
-}
-/* Short phones: the menu already has these links, so the headline keeps its room */
-@media (max-width: 600px) and (max-height: 740px) { .hero-actions .hero-ctas { display: none; } }
+.hs-bar input:focus-visible { outline: 2px solid var(--champagne-dk); outline-offset: 2px; }
 
 /* LISTINGS — buttons under the live feed */
 .listing-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
-
-/* Logo strip under the hero: one logo now, so the band is slim */
-.trust-bar { padding: 14px 0; }
-.trust-bar .trust-logo { height: auto; }
-.trust-bar .trust-logo.tcm img { height: 26px; }
-@media (max-width: 720px) {
-  .trust-bar { padding: 12px 0; }
-  .trust-bar .trust-logo.tcm img { height: 19px; }
-}
 
 /* Brokerage name right under Mirtha's name in the header */
 .nav-mark-text { gap: 7px; }
@@ -3819,4 +3803,14 @@ svg.arrow { display: block; flex-shrink: 0; }
 @media (max-width: 350px) {
   .nav-mark-text { max-width: 84px; }
   .nav-mark .wm { white-space: normal; }
+}
+
+/* Home search results: tall enough to show several homes at once */
+.hs-embed iframe { height: 1600px; }
+.hs-embed.is-short iframe { height: 900px; }
+.hs-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; }
+.hs-all p { font-family: var(--ff-body); font-size: 15px; line-height: 1.5; color: var(--navy-deep); }
+@media (max-width: 720px) {
+  .hs-embed iframe { height: 2700px; }
+  .hs-all .cta { width: 100%; justify-content: center; padding-left: 12px; padding-right: 12px; letter-spacing: 0.1em; }
 }
