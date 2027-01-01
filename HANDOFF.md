@@ -98,6 +98,7 @@ case-study.*, proposal.html, competitive-report.html, *.json   Sales and researc
 
 ### Brand and compliance lockup (tuned through many rounds, so don't resize without being asked)
 - Nav, left to right: Christie's logo (`.nav-christies-mark`, 144px desktop / 106px mobile, rendered white), a divider, the MC mark, then "MIRTHA CAROLINA". There is **no** Christie's subtext under the name.
+- Christie's logo file: `christies-international-logo.svg`, taken from christiesrealestate.com on 2027-01-01 at Juan's request. It replaced `christies-logo.png`, the brokerage version with a "GROUP" line, which is still in the repo.
 - Footer: Christie's logo 252px, TCM logo 168px (154px mobile), and the caption "MONMOUTH COUNTY, NJ" (Teresa Minnick Group was removed on request).
 - Compliance chips: Equal Housing Opportunity + REALTOR® on matching ivory chips with a champagne border, badges rendered black, 41px tall (32px mobile).
 - The footer credit "Powered by VioX AI" links to https://viox.ai.
