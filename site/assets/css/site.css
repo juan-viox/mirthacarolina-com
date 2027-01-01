@@ -753,6 +753,9 @@ h1, h2, h3, h4, h5, .display, .numeral {
   opacity: 0.92;
   height: 46%;             /* about 42% of the Christie's logo's width, on request */
 }
+@media (min-width: 721px) {
+  .trust-logo.tcm img { height: 36%; }   /* a step smaller on desktop, on request */
+}
 /* Subtle gold rule between the two marks */
 .trust-divider {
   display: inline-block;
