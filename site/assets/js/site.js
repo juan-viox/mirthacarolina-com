@@ -394,7 +394,7 @@
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
   // EDITORIAL SPREAD PARALLAX · gentle vertical drift on .ed-img elements
-  // (used on /listings/30-melrose/ Lofts editorial). Idempotent — safe to
+  // (used on the listing editorials). Idempotent — safe to
   // re-run after SPA-lite swaps.
   // ---------------------------------------------------------------------------
   function initEditorialParallax() {

@@ -94,12 +94,12 @@ case-study.*, proposal.html, competitive-report.html, *.json   Sales and researc
 
 - Type: **Fraunces** (display), **Inter** (body / UI caps), **Cormorant Garamond italic** (accents).
 - **No rounded corners.** The look is editorial and magazine-like. Juan rejects plain image grids as "no design creativity".
-- **Editorial photo-essay component** `.listing-editorial` (in site.css): `ed-head`, `ed-spread--left|--right|--full`, `ed-frame` > `ed-img-mask` > `ed-img` (parallax via `data-parallax-speed`), `ed-overlay`, `ed-cap`. Spreads stack on mobile at ≤820px. It is used on The Lofts, Seashore, Atlantic Club and Willow. **Reuse it for any new listing gallery.**
+- **Editorial photo-essay component** `.listing-editorial` (in site.css): `ed-head`, `ed-spread--left|--right|--full`, `ed-frame` > `ed-img-mask` > `ed-img` (parallax via `data-parallax-speed`), `ed-overlay`, `ed-cap`. Spreads stack on mobile at ≤820px. It is used on Seashore, Atlantic Club and Willow. **Reuse it for any new listing gallery.**
 
 ### Brand and compliance lockup (tuned through many rounds, so don't resize without being asked)
 - Nav, left to right: Christie's logo (`.nav-christies-mark`, 144px desktop / 106px mobile, rendered white), a divider, the MC mark, then "MIRTHA CAROLINA". There is **no** Christie's subtext under the name.
 - Christie's logo file: `christies-international-logo.svg`, taken from christiesrealestate.com on 2027-01-01 at Juan's request. It replaced `christies-logo.png`, the brokerage version with a "GROUP" line, which is still in the repo.
-- Footer: Christie's logo 252px, TCM logo 168px (154px mobile), and the caption "MONMOUTH COUNTY, NJ" (Teresa Minnick Group was removed on request).
+- Footer: Christie's logo 252px, TCM logo 80px (shrunk on request 2027-01-01 so the name reads at about 10px; 18px tall in the home trust bar), and the caption "MONMOUTH COUNTY, NJ" (Teresa Minnick Group was removed on request).
 - Compliance chips: Equal Housing Opportunity + REALTOR® on matching ivory chips with a champagne border, badges rendered black, 41px tall (32px mobile).
 - The footer credit "Powered by VioX AI" links to https://viox.ai.
 - `mc-logo.png` has the Christie's text band painted out. The backup `mc-logo.original.png` is gitignored (`*.original.png`).
@@ -111,7 +111,6 @@ case-study.*, proposal.html, competitive-report.html, *.json   Sales and researc
 ### Listings (`site/listings/`)
 | Slug | On-page name | Notes |
 |---|---|---|
-| `30-melrose` | **The Lofts** (at Pier Village) | The slug stayed the same, and the schema keeps `streetAddress` "30 Melrose Terrace #219". The visible copy says only "The Lofts" (not "The Loft", not "#219"). Images: `lofts-1..4.jpg` |
 | `seashore` | Seashore | Editorial; `seashore-tcm-1..3.jpg` + logo |
 | `atlantic-club` | Atlantic Club | Editorial; hero `ac-tcm-1.jpg`, `ac-tcm-1..8.jpg` |
 | `long-branch-rental` | Willow at Long Branch | Editorial; `willow-tcm-1/2.png` |
@@ -182,7 +181,7 @@ Footer "Client Portal" → /portal/ → "Enter Portal" → https://crm.mirthacar
 
 ## 11. Gotchas log (lessons already paid for)
 
-- **Spelling:** "The Lofts" with an s. A regex `The Loft(?!s)` → `The Lofts` fixed earlier misses.
+- **The Lofts** (`30-melrose`) was removed on 2027-01-01 at Juan's request. Its old link redirects to `/listings` (vercel.json); the images are still in the repo, and the page is in git history.
 - **Logos:** don't swap in "official" logos from Wikimedia. The ones found there were the wrong variants (Equal Housing **Lender**, the NAR association mark). Use the PNGs Juan supplied.
 - **Editorial captions** clip unless they sit inside `.ed-img-mask`, and the overflow must stay on the mask, not on the frame.
 - **Burger menu stopped opening on mobile:** the handler stacked up across repeated `initNav` calls. The fix is the idempotency flag. Keep every new init idempotent.
