@@ -54,6 +54,7 @@ window.MC_NAV = `
 </header>
 
 <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="overlay-close" id="navClose" type="button" aria-label="Close menu"><span></span><span></span></button>
   <div class="overlay-lang" role="group" aria-label="Language toggle">
     <button class="lang-pill active" data-lang="en" aria-label="English">EN</button>
     <button class="lang-pill"        data-lang="es" aria-label="Español">ES</button>
