@@ -1767,7 +1767,7 @@ h1, h2, h3, h4, h5, .display, .numeral {
 }
 .tcm-logo-img {
   display: block;
-  width: 126px;            /* half the Christie's logo's 252px, on request */
+  width: 100px;            /* about 40% of the Christie's logo's 252px, on request */
   max-width: 100%;
   height: auto;
   /* Official PNG is white-on-transparent. Invert to render dark on the ivory footer
